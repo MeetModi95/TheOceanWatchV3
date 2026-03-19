@@ -1,7 +1,7 @@
 services:
   - type: web
     name: coralreef-api
-    env: python
+    runtime: python
     rootDir: apps/api
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port 8000
@@ -9,7 +9,7 @@ services:
 
   - type: cron
     name: coralreef-noaa-refresh
-    env: python
+    runtime: python
     rootDir: apps/api
     buildCommand: pip install -r requirements.txt
     startCommand: python -m app.jobs.run_noaa_refresh
