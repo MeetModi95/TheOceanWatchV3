@@ -7,35 +7,42 @@ load_dotenv()
 
 DATABASE_URL = os.getenv(
     "DATABASE_URL",
-    "postgresql+psycopg2://ocean_user:ocean_secure_password@localhost:5432/ocean_db"
+    "postgresql+psycopg2://ocean_user:ocean_secure_password@localhost:5433/ocean_db"
 )
 
 engine = None
 SessionLocal = None
 
 def _init_engine():
-    """Initialize PostgreSQL engine (fail fast if unavailable)."""
+    """Initialize PostgreSQL engine and session factory."""
     global engine, SessionLocal
 
-    if engine is not None:
+    if engine is not None and SessionLocal is not None:
         return
 
-    engine = create_engine(
-        DATABASE_URL,
-        pool_pre_ping=True,
-        echo=False,
-        future=True
-    )
+    try:
+        candidate_engine = create_engine(
+            DATABASE_URL,
+            pool_pre_ping=True,
+            echo=False,
+            future=True
+        )
 
-    # Fail immediately if DB is unreachable
-    with engine.connect():
-        pass
+        # Fail immediately if DB is unreachable.
+        with candidate_engine.connect():
+            pass
 
-    SessionLocal = sessionmaker(
-        autocommit=False,
-        autoflush=False,
-        bind=engine
-    )
+        engine = candidate_engine
+        SessionLocal = sessionmaker(
+            autocommit=False,
+            autoflush=False,
+            bind=engine
+        )
+    except Exception:
+        # Avoid leaving the module in a half-initialized state.
+        engine = None
+        SessionLocal = None
+        raise
 
 def init_db():
     """Create database tables."""
@@ -46,6 +53,8 @@ def init_db():
 def get_db():
     """FastAPI DB dependency."""
     _init_engine()
+    if SessionLocal is None:
+        raise RuntimeError("Database session factory is not initialized.")
     db = SessionLocal()
     try:
         yield db
