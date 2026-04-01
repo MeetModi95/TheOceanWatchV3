@@ -4,8 +4,14 @@ def calculate_reef_health(noaa_data: dict, allen_data: dict):
     score -= int(noaa_data["sst_anomaly"] * 15)
     score -= int(noaa_data["dhw"] * 4)
 
-    if allen_data["turbidity_level"] == "Moderate":
-        score -= 8
+    benthic_class = allen_data.get("benthic_class", "")
+    geomorphic_class = allen_data.get("geomorphic_class", "")
+
+    if "Coral" in benthic_class:
+        score -= 5
+
+    if "Reef" in geomorphic_class:
+        score -= 3
 
     score = max(score, 0)
 

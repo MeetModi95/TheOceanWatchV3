@@ -7,7 +7,7 @@ export default function Sidebar() {
   const { stationId, setStationId } = useStation();
 
   useEffect(() => {
-    api.get("/stations")
+    api.get("/stations/")
       .then((res) => setStations(res.data.stations || []))
       .catch(() => {});
   }, []);
@@ -25,21 +25,12 @@ export default function Sidebar() {
               value={stationId ?? ""}
               onChange={(e) => setStationId(Number(e.target.value))}
             >
-              <option value="">Select station</option>
+              <option value="">Default station</option>
               {stations.map((station) => (
                 <option key={station.id} value={station.id}>
                   {station.name}
                 </option>
               ))}
-            </select>
-          </div>
-
-          <div className="settings-card">
-            <label className="label">🔄 Refresh interval</label>
-            <select className="select-input" defaultValue="10s">
-              <option>10s</option>
-              <option>30s</option>
-              <option>60s</option>
             </select>
           </div>
         </div>
@@ -50,13 +41,13 @@ export default function Sidebar() {
             API: <span className="status-dot" /> Online
           </div>
           <div className="status-line">
-            Station: {stationId ? `#${stationId}` : "None selected"}
+            Station: {stationId ? `#${stationId}` : "Default"}
           </div>
         </div>
       </div>
 
       <div className="sidebar-footer">
-        <div>Data: NOAA CRW · Allen Coral Atlas</div>
+        <div>Data: NOAA CRW + Allen Coral Atlas</div>
         <div>ML: Forecast + Prediction + Anomaly</div>
         <div>v1.0.0</div>
       </div>

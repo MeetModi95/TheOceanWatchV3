@@ -23,15 +23,35 @@ export default function AnomalyPage() {
     );
   }
 
+  const anomaly = data.anomaly;
+
   return (
     <div>
+      <div className="panel-grid" style={{ marginBottom: "20px" }}>
+        <div className="panel">
+          <div className="panel-title">Current Anomaly Status</div>
+          <p>Detected: {anomaly.anomaly_detected ? "Yes" : "No"}</p>
+          <p>Score: {anomaly.anomaly_score}</p>
+          <p>Severity: {anomaly.severity}</p>
+        </div>
+
+        <div className="panel">
+          <div className="panel-title">Anomaly Reasons</div>
+          <ul>
+            {anomaly.reasons.map((reason) => (
+              <li key={reason}>{reason}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
       <div className="full-panel" style={{ marginTop: 0, marginBottom: 20 }}>
         <div style={{ display: "flex", gap: 18, alignItems: "center" }}>
           <div style={{ fontSize: 56, fontWeight: 800, color: "#ff6688" }}>
             {data.anomaly_rows.length}
           </div>
           <div>
-            <div className="panel-title" style={{ marginBottom: 6 }}>Live NOAA Anomalies</div>
+            <div className="panel-title" style={{ marginBottom: 6 }}>NOAA Station Anomalies</div>
             <div style={{ color: "#9cb5cf" }}>
               Stations flagged using SST anomaly and DHW thresholds
             </div>

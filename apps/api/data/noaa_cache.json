@@ -1,1 +1,1186 @@
-{}
+{
+  "default": {
+    "status": "ok",
+    "data_source_mode": "scheduled_cached",
+    "noaa_data_date": "2026-03-17",
+    "last_fetched_at": "2026-03-19T03:05:01Z",
+    "last_refresh_status": "success",
+    "last_refresh_error": null,
+    "updated_at": "03:05:01 UTC",
+    "overview": {
+      "reef_region": "Florida Keys",
+      "station_name": "Florida Keys NOAA Station",
+      "sst_celsius": 26.7,
+      "ph": 8.09,
+      "health_score": 47,
+      "health_status": "Critical",
+      "anomaly_count": 3,
+      "bleaching_probability": 0.63,
+      "risk_level": "Moderate",
+      "confidence": 0.84,
+      "dhw": 0.0,
+      "hotspot": 0.0,
+      "sst_anomaly": 3.02
+    },
+    "allen": {
+      "source": "Allen Coral Atlas",
+      "region": "Florida Keys",
+      "geomorphic_class": "Reef Slope",
+      "benthic_class": "Coral/Algae",
+      "access_mode": "WMS/WFS contextual enrichment",
+      "metadata_endpoint": "https://allencoralatlas.org/mapping/maps"
+    },
+    "forecast": {
+      "reef_region": "Florida Keys",
+      "forecast_days": 14,
+      "sst_forecast_7d": 26.9,
+      "sst_forecast_14d": 27.1,
+      "dhw_forecast_7d": 0.2,
+      "dhw_forecast_14d": 0.5,
+      "trend": "critical warming"
+    },
+    "prediction": {
+      "reef_region": "Florida Keys",
+      "bleaching_probability": 0.63,
+      "risk_level": "Moderate",
+      "confidence": 0.84,
+      "risk_score": 50
+    },
+    "health": {
+      "reef_region": "Florida Keys",
+      "reef_health_score": 47,
+      "status": "Critical"
+    },
+    "anomaly": {
+      "reef_region": "Florida Keys",
+      "anomaly_detected": true,
+      "anomaly_score": 40,
+      "severity": "Low",
+      "reasons": [
+        "High SST anomaly"
+      ]
+    },
+    "prevention": {
+      "risk_level": "Moderate",
+      "priority": "Near-term",
+      "rationale": "Stress indicators show elevated risk and closer monitoring is required.",
+      "recommended_actions": [
+        "Monitor SST and DHW every day",
+        "Reduce nearby human disturbance where possible",
+        "Prepare response teams for potential escalation",
+        "Increase visual reef-health inspections"
+      ]
+    },
+    "stations": [
+      {
+        "id": 1,
+        "name": "Florida Keys NOAA Station",
+        "region": "Florida Keys",
+        "source_file": "https://coralreefwatch.noaa.gov/product/vs/data/florida_keys.txt",
+        "lat": 24.55,
+        "lng": -81.78
+      },
+      {
+        "id": 2,
+        "name": "Flower Garden Banks NOAA Station",
+        "region": "Flower Garden Banks",
+        "source_file": "https://coralreefwatch.noaa.gov/product/vs/data/flower_garden.txt",
+        "lat": 27.9,
+        "lng": -93.6
+      },
+      {
+        "id": 3,
+        "name": "Northern Bahamas NOAA Station",
+        "region": "Northern Bahamas",
+        "source_file": "https://coralreefwatch.noaa.gov/product/vs/data/northern_bahamas.txt",
+        "lat": 25.04,
+        "lng": -77.35
+      },
+      {
+        "id": 4,
+        "name": "Puerto Rico NOAA Station",
+        "region": "Puerto Rico",
+        "source_file": "https://coralreefwatch.noaa.gov/product/vs/data/puerto_rico.txt",
+        "lat": 18.22,
+        "lng": -66.48
+      }
+    ],
+    "timeseries": [
+      {
+        "date": "03-04",
+        "temp": 25.49,
+        "ph": 8.08,
+        "health": 42.2,
+        "anomaly": 1
+      },
+      {
+        "date": "03-05",
+        "temp": 25.53,
+        "ph": 8.08,
+        "health": 42.9,
+        "anomaly": 1
+      },
+      {
+        "date": "03-06",
+        "temp": 25.45,
+        "ph": 8.08,
+        "health": 42.5,
+        "anomaly": 1
+      },
+      {
+        "date": "03-07",
+        "temp": 25.6,
+        "ph": 8.08,
+        "health": 43.3,
+        "anomaly": 1
+      },
+      {
+        "date": "03-08",
+        "temp": 25.55,
+        "ph": 8.08,
+        "health": 42.2,
+        "anomaly": 1
+      },
+      {
+        "date": "03-09",
+        "temp": 25.85,
+        "ph": 8.08,
+        "health": 42.7,
+        "anomaly": 1
+      },
+      {
+        "date": "03-10",
+        "temp": 25.92,
+        "ph": 8.08,
+        "health": 42.0,
+        "anomaly": 1
+      },
+      {
+        "date": "03-11",
+        "temp": 25.97,
+        "ph": 8.08,
+        "health": 42.8,
+        "anomaly": 1
+      },
+      {
+        "date": "03-12",
+        "temp": 25.93,
+        "ph": 8.08,
+        "health": 41.4,
+        "anomaly": 1
+      },
+      {
+        "date": "03-13",
+        "temp": 26.16,
+        "ph": 8.08,
+        "health": 40.7,
+        "anomaly": 1
+      },
+      {
+        "date": "03-14",
+        "temp": 26.44,
+        "ph": 8.07,
+        "health": 38.2,
+        "anomaly": 1
+      },
+      {
+        "date": "03-15",
+        "temp": 26.46,
+        "ph": 8.07,
+        "health": 40.4,
+        "anomaly": 1
+      },
+      {
+        "date": "03-16",
+        "temp": 26.31,
+        "ph": 8.08,
+        "health": 40.8,
+        "anomaly": 1
+      },
+      {
+        "date": "03-17",
+        "temp": 26.7,
+        "ph": 8.07,
+        "health": 38.9,
+        "anomaly": 1
+      }
+    ],
+    "anomaly_rows": [
+      {
+        "date": "2026-03-19",
+        "site": "Florida Keys NOAA Station",
+        "region": "Florida Keys",
+        "sst": 26.7,
+        "dhw": 0.0,
+        "ph": 8.07,
+        "health": 47
+      },
+      {
+        "date": "2026-03-19",
+        "site": "Flower Garden Banks NOAA Station",
+        "region": "Flower Garden Banks",
+        "sst": 22.56,
+        "dhw": 0.0,
+        "ph": 8.08,
+        "health": 66
+      },
+      {
+        "date": "2026-03-19",
+        "site": "Northern Bahamas NOAA Station",
+        "region": "Northern Bahamas",
+        "sst": 25.68,
+        "dhw": 0.0,
+        "ph": 8.08,
+        "health": 67
+      }
+    ],
+    "last_scheduler_refresh_at": "2026-03-19T03:05:01Z"
+  },
+  "1": {
+    "status": "ok",
+    "data_source_mode": "scheduled_cached",
+    "noaa_data_date": "2026-03-17",
+    "last_fetched_at": "2026-03-19T03:05:07Z",
+    "last_refresh_status": "success",
+    "last_refresh_error": null,
+    "updated_at": "03:05:07 UTC",
+    "overview": {
+      "reef_region": "Florida Keys",
+      "station_name": "Florida Keys NOAA Station",
+      "sst_celsius": 26.7,
+      "ph": 8.09,
+      "health_score": 47,
+      "health_status": "Critical",
+      "anomaly_count": 3,
+      "bleaching_probability": 0.63,
+      "risk_level": "Moderate",
+      "confidence": 0.84,
+      "dhw": 0.0,
+      "hotspot": 0.0,
+      "sst_anomaly": 3.02
+    },
+    "allen": {
+      "source": "Allen Coral Atlas",
+      "region": "Florida Keys",
+      "geomorphic_class": "Reef Slope",
+      "benthic_class": "Coral/Algae",
+      "access_mode": "WMS/WFS contextual enrichment",
+      "metadata_endpoint": "https://allencoralatlas.org/mapping/maps"
+    },
+    "forecast": {
+      "reef_region": "Florida Keys",
+      "forecast_days": 14,
+      "sst_forecast_7d": 26.9,
+      "sst_forecast_14d": 27.1,
+      "dhw_forecast_7d": 0.2,
+      "dhw_forecast_14d": 0.5,
+      "trend": "critical warming"
+    },
+    "prediction": {
+      "reef_region": "Florida Keys",
+      "bleaching_probability": 0.63,
+      "risk_level": "Moderate",
+      "confidence": 0.84,
+      "risk_score": 50
+    },
+    "health": {
+      "reef_region": "Florida Keys",
+      "reef_health_score": 47,
+      "status": "Critical"
+    },
+    "anomaly": {
+      "reef_region": "Florida Keys",
+      "anomaly_detected": true,
+      "anomaly_score": 40,
+      "severity": "Low",
+      "reasons": [
+        "High SST anomaly"
+      ]
+    },
+    "prevention": {
+      "risk_level": "Moderate",
+      "priority": "Near-term",
+      "rationale": "Stress indicators show elevated risk and closer monitoring is required.",
+      "recommended_actions": [
+        "Monitor SST and DHW every day",
+        "Reduce nearby human disturbance where possible",
+        "Prepare response teams for potential escalation",
+        "Increase visual reef-health inspections"
+      ]
+    },
+    "stations": [
+      {
+        "id": 1,
+        "name": "Florida Keys NOAA Station",
+        "region": "Florida Keys",
+        "source_file": "https://coralreefwatch.noaa.gov/product/vs/data/florida_keys.txt",
+        "lat": 24.55,
+        "lng": -81.78
+      },
+      {
+        "id": 2,
+        "name": "Flower Garden Banks NOAA Station",
+        "region": "Flower Garden Banks",
+        "source_file": "https://coralreefwatch.noaa.gov/product/vs/data/flower_garden.txt",
+        "lat": 27.9,
+        "lng": -93.6
+      },
+      {
+        "id": 3,
+        "name": "Northern Bahamas NOAA Station",
+        "region": "Northern Bahamas",
+        "source_file": "https://coralreefwatch.noaa.gov/product/vs/data/northern_bahamas.txt",
+        "lat": 25.04,
+        "lng": -77.35
+      },
+      {
+        "id": 4,
+        "name": "Puerto Rico NOAA Station",
+        "region": "Puerto Rico",
+        "source_file": "https://coralreefwatch.noaa.gov/product/vs/data/puerto_rico.txt",
+        "lat": 18.22,
+        "lng": -66.48
+      }
+    ],
+    "timeseries": [
+      {
+        "date": "03-04",
+        "temp": 25.49,
+        "ph": 8.08,
+        "health": 42.2,
+        "anomaly": 1
+      },
+      {
+        "date": "03-05",
+        "temp": 25.53,
+        "ph": 8.08,
+        "health": 42.9,
+        "anomaly": 1
+      },
+      {
+        "date": "03-06",
+        "temp": 25.45,
+        "ph": 8.08,
+        "health": 42.5,
+        "anomaly": 1
+      },
+      {
+        "date": "03-07",
+        "temp": 25.6,
+        "ph": 8.08,
+        "health": 43.3,
+        "anomaly": 1
+      },
+      {
+        "date": "03-08",
+        "temp": 25.55,
+        "ph": 8.08,
+        "health": 42.2,
+        "anomaly": 1
+      },
+      {
+        "date": "03-09",
+        "temp": 25.85,
+        "ph": 8.08,
+        "health": 42.7,
+        "anomaly": 1
+      },
+      {
+        "date": "03-10",
+        "temp": 25.92,
+        "ph": 8.08,
+        "health": 42.0,
+        "anomaly": 1
+      },
+      {
+        "date": "03-11",
+        "temp": 25.97,
+        "ph": 8.08,
+        "health": 42.8,
+        "anomaly": 1
+      },
+      {
+        "date": "03-12",
+        "temp": 25.93,
+        "ph": 8.08,
+        "health": 41.4,
+        "anomaly": 1
+      },
+      {
+        "date": "03-13",
+        "temp": 26.16,
+        "ph": 8.08,
+        "health": 40.7,
+        "anomaly": 1
+      },
+      {
+        "date": "03-14",
+        "temp": 26.44,
+        "ph": 8.07,
+        "health": 38.2,
+        "anomaly": 1
+      },
+      {
+        "date": "03-15",
+        "temp": 26.46,
+        "ph": 8.07,
+        "health": 40.4,
+        "anomaly": 1
+      },
+      {
+        "date": "03-16",
+        "temp": 26.31,
+        "ph": 8.08,
+        "health": 40.8,
+        "anomaly": 1
+      },
+      {
+        "date": "03-17",
+        "temp": 26.7,
+        "ph": 8.07,
+        "health": 38.9,
+        "anomaly": 1
+      }
+    ],
+    "anomaly_rows": [
+      {
+        "date": "2026-03-19",
+        "site": "Florida Keys NOAA Station",
+        "region": "Florida Keys",
+        "sst": 26.7,
+        "dhw": 0.0,
+        "ph": 8.07,
+        "health": 47
+      },
+      {
+        "date": "2026-03-19",
+        "site": "Flower Garden Banks NOAA Station",
+        "region": "Flower Garden Banks",
+        "sst": 22.56,
+        "dhw": 0.0,
+        "ph": 8.08,
+        "health": 66
+      },
+      {
+        "date": "2026-03-19",
+        "site": "Northern Bahamas NOAA Station",
+        "region": "Northern Bahamas",
+        "sst": 25.68,
+        "dhw": 0.0,
+        "ph": 8.08,
+        "health": 67
+      }
+    ],
+    "last_scheduler_refresh_at": "2026-03-19T03:05:07Z"
+  },
+  "2": {
+    "status": "ok",
+    "data_source_mode": "scheduled_cached",
+    "noaa_data_date": "2026-03-17",
+    "last_fetched_at": "2026-03-19T03:05:10Z",
+    "last_refresh_status": "success",
+    "last_refresh_error": null,
+    "updated_at": "03:05:10 UTC",
+    "overview": {
+      "reef_region": "Flower Garden Banks",
+      "station_name": "Flower Garden Banks NOAA Station",
+      "sst_celsius": 22.56,
+      "ph": 8.09,
+      "health_score": 66,
+      "health_status": "Watch",
+      "anomaly_count": 3,
+      "bleaching_probability": 0.63,
+      "risk_level": "Moderate",
+      "confidence": 0.84,
+      "dhw": 0.0,
+      "hotspot": 0.0,
+      "sst_anomaly": 1.77
+    },
+    "allen": {
+      "source": "Allen Coral Atlas",
+      "region": "Flower Garden Banks",
+      "geomorphic_class": "Bank Reef",
+      "benthic_class": "Coral/Algae",
+      "access_mode": "WMS/WFS contextual enrichment",
+      "metadata_endpoint": "https://allencoralatlas.org/mapping/maps"
+    },
+    "forecast": {
+      "reef_region": "Flower Garden Banks",
+      "forecast_days": 14,
+      "sst_forecast_7d": 22.76,
+      "sst_forecast_14d": 22.96,
+      "dhw_forecast_7d": 0.2,
+      "dhw_forecast_14d": 0.5,
+      "trend": "critical warming"
+    },
+    "prediction": {
+      "reef_region": "Flower Garden Banks",
+      "bleaching_probability": 0.63,
+      "risk_level": "Moderate",
+      "confidence": 0.84,
+      "risk_score": 50
+    },
+    "health": {
+      "reef_region": "Flower Garden Banks",
+      "reef_health_score": 66,
+      "status": "Watch"
+    },
+    "anomaly": {
+      "reef_region": "Flower Garden Banks",
+      "anomaly_detected": true,
+      "anomaly_score": 40,
+      "severity": "Low",
+      "reasons": [
+        "High SST anomaly"
+      ]
+    },
+    "prevention": {
+      "risk_level": "Moderate",
+      "priority": "Near-term",
+      "rationale": "Stress indicators show elevated risk and closer monitoring is required.",
+      "recommended_actions": [
+        "Monitor SST and DHW every day",
+        "Reduce nearby human disturbance where possible",
+        "Prepare response teams for potential escalation",
+        "Increase visual reef-health inspections"
+      ]
+    },
+    "stations": [
+      {
+        "id": 1,
+        "name": "Florida Keys NOAA Station",
+        "region": "Florida Keys",
+        "source_file": "https://coralreefwatch.noaa.gov/product/vs/data/florida_keys.txt",
+        "lat": 24.55,
+        "lng": -81.78
+      },
+      {
+        "id": 2,
+        "name": "Flower Garden Banks NOAA Station",
+        "region": "Flower Garden Banks",
+        "source_file": "https://coralreefwatch.noaa.gov/product/vs/data/flower_garden.txt",
+        "lat": 27.9,
+        "lng": -93.6
+      },
+      {
+        "id": 3,
+        "name": "Northern Bahamas NOAA Station",
+        "region": "Northern Bahamas",
+        "source_file": "https://coralreefwatch.noaa.gov/product/vs/data/northern_bahamas.txt",
+        "lat": 25.04,
+        "lng": -77.35
+      },
+      {
+        "id": 4,
+        "name": "Puerto Rico NOAA Station",
+        "region": "Puerto Rico",
+        "source_file": "https://coralreefwatch.noaa.gov/product/vs/data/puerto_rico.txt",
+        "lat": 18.22,
+        "lng": -66.48
+      }
+    ],
+    "timeseries": [
+      {
+        "date": "03-04",
+        "temp": 22.95,
+        "ph": 8.08,
+        "health": 58.7,
+        "anomaly": 1
+      },
+      {
+        "date": "03-05",
+        "temp": 22.98,
+        "ph": 8.08,
+        "health": 60.0,
+        "anomaly": 1
+      },
+      {
+        "date": "03-06",
+        "temp": 23.3,
+        "ph": 8.07,
+        "health": 58.1,
+        "anomaly": 1
+      },
+      {
+        "date": "03-07",
+        "temp": 23.35,
+        "ph": 8.07,
+        "health": 58.7,
+        "anomaly": 1
+      },
+      {
+        "date": "03-08",
+        "temp": 23.22,
+        "ph": 8.08,
+        "health": 58.6,
+        "anomaly": 1
+      },
+      {
+        "date": "03-09",
+        "temp": 23.48,
+        "ph": 8.07,
+        "health": 58.9,
+        "anomaly": 1
+      },
+      {
+        "date": "03-10",
+        "temp": 23.47,
+        "ph": 8.07,
+        "health": 57.6,
+        "anomaly": 1
+      },
+      {
+        "date": "03-11",
+        "temp": 23.61,
+        "ph": 8.07,
+        "health": 58.2,
+        "anomaly": 1
+      },
+      {
+        "date": "03-12",
+        "temp": 23.7,
+        "ph": 8.07,
+        "health": 57.0,
+        "anomaly": 1
+      },
+      {
+        "date": "03-13",
+        "temp": 23.34,
+        "ph": 8.07,
+        "health": 59.0,
+        "anomaly": 1
+      },
+      {
+        "date": "03-14",
+        "temp": 23.27,
+        "ph": 8.07,
+        "health": 58.3,
+        "anomaly": 1
+      },
+      {
+        "date": "03-15",
+        "temp": 23.17,
+        "ph": 8.08,
+        "health": 59.9,
+        "anomaly": 1
+      },
+      {
+        "date": "03-16",
+        "temp": 23.0,
+        "ph": 8.08,
+        "health": 59.5,
+        "anomaly": 1
+      },
+      {
+        "date": "03-17",
+        "temp": 22.56,
+        "ph": 8.08,
+        "health": 61.7,
+        "anomaly": 1
+      }
+    ],
+    "anomaly_rows": [
+      {
+        "date": "2026-03-19",
+        "site": "Florida Keys NOAA Station",
+        "region": "Florida Keys",
+        "sst": 26.7,
+        "dhw": 0.0,
+        "ph": 8.07,
+        "health": 47
+      },
+      {
+        "date": "2026-03-19",
+        "site": "Flower Garden Banks NOAA Station",
+        "region": "Flower Garden Banks",
+        "sst": 22.56,
+        "dhw": 0.0,
+        "ph": 8.08,
+        "health": 66
+      },
+      {
+        "date": "2026-03-19",
+        "site": "Northern Bahamas NOAA Station",
+        "region": "Northern Bahamas",
+        "sst": 25.68,
+        "dhw": 0.0,
+        "ph": 8.08,
+        "health": 67
+      }
+    ],
+    "last_scheduler_refresh_at": "2026-03-19T03:05:10Z"
+  },
+  "3": {
+    "status": "ok",
+    "data_source_mode": "scheduled_cached",
+    "noaa_data_date": "2026-03-17",
+    "last_fetched_at": "2026-03-19T03:05:15Z",
+    "last_refresh_status": "success",
+    "last_refresh_error": null,
+    "updated_at": "03:05:15 UTC",
+    "overview": {
+      "reef_region": "Northern Bahamas",
+      "station_name": "Northern Bahamas NOAA Station",
+      "sst_celsius": 25.68,
+      "ph": 8.09,
+      "health_score": 67,
+      "health_status": "Watch",
+      "anomaly_count": 3,
+      "bleaching_probability": 0.63,
+      "risk_level": "Moderate",
+      "confidence": 0.84,
+      "dhw": 0.0,
+      "hotspot": 0.0,
+      "sst_anomaly": 1.7
+    },
+    "allen": {
+      "source": "Allen Coral Atlas",
+      "region": "Northern Bahamas",
+      "geomorphic_class": "Lagoons / Reef Flat",
+      "benthic_class": "Seagrass / Coral-Algae Mosaic",
+      "access_mode": "WMS/WFS contextual enrichment",
+      "metadata_endpoint": "https://allencoralatlas.org/mapping/maps"
+    },
+    "forecast": {
+      "reef_region": "Northern Bahamas",
+      "forecast_days": 14,
+      "sst_forecast_7d": 25.88,
+      "sst_forecast_14d": 26.08,
+      "dhw_forecast_7d": 0.2,
+      "dhw_forecast_14d": 0.5,
+      "trend": "critical warming"
+    },
+    "prediction": {
+      "reef_region": "Northern Bahamas",
+      "bleaching_probability": 0.63,
+      "risk_level": "Moderate",
+      "confidence": 0.84,
+      "risk_score": 50
+    },
+    "health": {
+      "reef_region": "Northern Bahamas",
+      "reef_health_score": 67,
+      "status": "Watch"
+    },
+    "anomaly": {
+      "reef_region": "Northern Bahamas",
+      "anomaly_detected": true,
+      "anomaly_score": 40,
+      "severity": "Low",
+      "reasons": [
+        "High SST anomaly"
+      ]
+    },
+    "prevention": {
+      "risk_level": "Moderate",
+      "priority": "Near-term",
+      "rationale": "Stress indicators show elevated risk and closer monitoring is required.",
+      "recommended_actions": [
+        "Monitor SST and DHW every day",
+        "Reduce nearby human disturbance where possible",
+        "Prepare response teams for potential escalation",
+        "Increase visual reef-health inspections"
+      ]
+    },
+    "stations": [
+      {
+        "id": 1,
+        "name": "Florida Keys NOAA Station",
+        "region": "Florida Keys",
+        "source_file": "https://coralreefwatch.noaa.gov/product/vs/data/florida_keys.txt",
+        "lat": 24.55,
+        "lng": -81.78
+      },
+      {
+        "id": 2,
+        "name": "Flower Garden Banks NOAA Station",
+        "region": "Flower Garden Banks",
+        "source_file": "https://coralreefwatch.noaa.gov/product/vs/data/flower_garden.txt",
+        "lat": 27.9,
+        "lng": -93.6
+      },
+      {
+        "id": 3,
+        "name": "Northern Bahamas NOAA Station",
+        "region": "Northern Bahamas",
+        "source_file": "https://coralreefwatch.noaa.gov/product/vs/data/northern_bahamas.txt",
+        "lat": 25.04,
+        "lng": -77.35
+      },
+      {
+        "id": 4,
+        "name": "Puerto Rico NOAA Station",
+        "region": "Puerto Rico",
+        "source_file": "https://coralreefwatch.noaa.gov/product/vs/data/puerto_rico.txt",
+        "lat": 18.22,
+        "lng": -66.48
+      }
+    ],
+    "timeseries": [
+      {
+        "date": "03-04",
+        "temp": 24.4,
+        "ph": 8.1,
+        "health": 66.0,
+        "anomaly": 0
+      },
+      {
+        "date": "03-05",
+        "temp": 24.39,
+        "ph": 8.1,
+        "health": 66.8,
+        "anomaly": 0
+      },
+      {
+        "date": "03-06",
+        "temp": 24.47,
+        "ph": 8.09,
+        "health": 65.4,
+        "anomaly": 0
+      },
+      {
+        "date": "03-07",
+        "temp": 24.44,
+        "ph": 8.09,
+        "health": 66.3,
+        "anomaly": 0
+      },
+      {
+        "date": "03-08",
+        "temp": 24.68,
+        "ph": 8.09,
+        "health": 64.5,
+        "anomaly": 0
+      },
+      {
+        "date": "03-09",
+        "temp": 25.12,
+        "ph": 8.09,
+        "health": 65.0,
+        "anomaly": 0
+      },
+      {
+        "date": "03-10",
+        "temp": 25.57,
+        "ph": 8.08,
+        "health": 61.3,
+        "anomaly": 1
+      },
+      {
+        "date": "03-11",
+        "temp": 25.93,
+        "ph": 8.07,
+        "health": 60.0,
+        "anomaly": 1
+      },
+      {
+        "date": "03-12",
+        "temp": 25.75,
+        "ph": 8.08,
+        "health": 61.1,
+        "anomaly": 1
+      },
+      {
+        "date": "03-13",
+        "temp": 25.59,
+        "ph": 8.09,
+        "health": 65.0,
+        "anomaly": 0
+      },
+      {
+        "date": "03-14",
+        "temp": 25.44,
+        "ph": 8.09,
+        "health": 62.6,
+        "anomaly": 1
+      },
+      {
+        "date": "03-15",
+        "temp": 25.7,
+        "ph": 8.08,
+        "health": 62.8,
+        "anomaly": 1
+      },
+      {
+        "date": "03-16",
+        "temp": 25.61,
+        "ph": 8.08,
+        "health": 61.3,
+        "anomaly": 1
+      },
+      {
+        "date": "03-17",
+        "temp": 25.68,
+        "ph": 8.08,
+        "health": 62.9,
+        "anomaly": 1
+      }
+    ],
+    "anomaly_rows": [
+      {
+        "date": "2026-03-19",
+        "site": "Florida Keys NOAA Station",
+        "region": "Florida Keys",
+        "sst": 26.7,
+        "dhw": 0.0,
+        "ph": 8.07,
+        "health": 47
+      },
+      {
+        "date": "2026-03-19",
+        "site": "Flower Garden Banks NOAA Station",
+        "region": "Flower Garden Banks",
+        "sst": 22.56,
+        "dhw": 0.0,
+        "ph": 8.08,
+        "health": 66
+      },
+      {
+        "date": "2026-03-19",
+        "site": "Northern Bahamas NOAA Station",
+        "region": "Northern Bahamas",
+        "sst": 25.68,
+        "dhw": 0.0,
+        "ph": 8.08,
+        "health": 67
+      }
+    ],
+    "last_scheduler_refresh_at": "2026-03-19T03:05:15Z"
+  },
+  "4": {
+    "status": "ok",
+    "data_source_mode": "scheduled_cached",
+    "noaa_data_date": "2026-03-17",
+    "last_fetched_at": "2026-03-19T03:05:18Z",
+    "last_refresh_status": "success",
+    "last_refresh_error": null,
+    "updated_at": "03:05:18 UTC",
+    "overview": {
+      "reef_region": "Puerto Rico",
+      "station_name": "Puerto Rico NOAA Station",
+      "sst_celsius": 26.9,
+      "ph": 8.09,
+      "health_score": 82,
+      "health_status": "Healthy",
+      "anomaly_count": 3,
+      "bleaching_probability": 0.28,
+      "risk_level": "Low",
+      "confidence": 0.84,
+      "dhw": 0.0,
+      "hotspot": 0.0,
+      "sst_anomaly": 0.69
+    },
+    "allen": {
+      "source": "Allen Coral Atlas",
+      "region": "Puerto Rico",
+      "geomorphic_class": "Fringing Reef",
+      "benthic_class": "Coral/Algae",
+      "access_mode": "WMS/WFS contextual enrichment",
+      "metadata_endpoint": "https://allencoralatlas.org/mapping/maps"
+    },
+    "forecast": {
+      "reef_region": "Puerto Rico",
+      "forecast_days": 14,
+      "sst_forecast_7d": 27.1,
+      "sst_forecast_14d": 27.3,
+      "dhw_forecast_7d": 0.2,
+      "dhw_forecast_14d": 0.5,
+      "trend": "stable"
+    },
+    "prediction": {
+      "reef_region": "Puerto Rico",
+      "bleaching_probability": 0.28,
+      "risk_level": "Low",
+      "confidence": 0.84,
+      "risk_score": 25
+    },
+    "health": {
+      "reef_region": "Puerto Rico",
+      "reef_health_score": 82,
+      "status": "Healthy"
+    },
+    "anomaly": {
+      "reef_region": "Puerto Rico",
+      "anomaly_detected": false,
+      "anomaly_score": 0,
+      "severity": "Low",
+      "reasons": [
+        "No significant anomaly"
+      ]
+    },
+    "prevention": {
+      "risk_level": "Low",
+      "priority": "Routine",
+      "rationale": "Current stress is manageable, but continued monitoring is still important.",
+      "recommended_actions": [
+        "Maintain routine monitoring",
+        "Track reef health trends weekly",
+        "Preserve baseline habitat conditions"
+      ]
+    },
+    "stations": [
+      {
+        "id": 1,
+        "name": "Florida Keys NOAA Station",
+        "region": "Florida Keys",
+        "source_file": "https://coralreefwatch.noaa.gov/product/vs/data/florida_keys.txt",
+        "lat": 24.55,
+        "lng": -81.78
+      },
+      {
+        "id": 2,
+        "name": "Flower Garden Banks NOAA Station",
+        "region": "Flower Garden Banks",
+        "source_file": "https://coralreefwatch.noaa.gov/product/vs/data/flower_garden.txt",
+        "lat": 27.9,
+        "lng": -93.6
+      },
+      {
+        "id": 3,
+        "name": "Northern Bahamas NOAA Station",
+        "region": "Northern Bahamas",
+        "source_file": "https://coralreefwatch.noaa.gov/product/vs/data/northern_bahamas.txt",
+        "lat": 25.04,
+        "lng": -77.35
+      },
+      {
+        "id": 4,
+        "name": "Puerto Rico NOAA Station",
+        "region": "Puerto Rico",
+        "source_file": "https://coralreefwatch.noaa.gov/product/vs/data/puerto_rico.txt",
+        "lat": 18.22,
+        "lng": -66.48
+      }
+    ],
+    "timeseries": [
+      {
+        "date": "03-04",
+        "temp": 27.08,
+        "ph": 8.09,
+        "health": 79.2,
+        "anomaly": 0
+      },
+      {
+        "date": "03-05",
+        "temp": 27.14,
+        "ph": 8.09,
+        "health": 80.1,
+        "anomaly": 0
+      },
+      {
+        "date": "03-06",
+        "temp": 27.01,
+        "ph": 8.09,
+        "health": 79.4,
+        "anomaly": 0
+      },
+      {
+        "date": "03-07",
+        "temp": 27.08,
+        "ph": 8.09,
+        "health": 80.3,
+        "anomaly": 0
+      },
+      {
+        "date": "03-08",
+        "temp": 27.03,
+        "ph": 8.09,
+        "health": 79.2,
+        "anomaly": 0
+      },
+      {
+        "date": "03-09",
+        "temp": 27.05,
+        "ph": 8.09,
+        "health": 80.4,
+        "anomaly": 0
+      },
+      {
+        "date": "03-10",
+        "temp": 26.82,
+        "ph": 8.09,
+        "health": 78.8,
+        "anomaly": 0
+      },
+      {
+        "date": "03-11",
+        "temp": 26.9,
+        "ph": 8.09,
+        "health": 80.4,
+        "anomaly": 0
+      },
+      {
+        "date": "03-12",
+        "temp": 26.84,
+        "ph": 8.09,
+        "health": 79.7,
+        "anomaly": 0
+      },
+      {
+        "date": "03-13",
+        "temp": 26.95,
+        "ph": 8.09,
+        "health": 80.6,
+        "anomaly": 0
+      },
+      {
+        "date": "03-14",
+        "temp": 26.98,
+        "ph": 8.09,
+        "health": 79.5,
+        "anomaly": 0
+      },
+      {
+        "date": "03-15",
+        "temp": 26.93,
+        "ph": 8.09,
+        "health": 80.9,
+        "anomaly": 0
+      },
+      {
+        "date": "03-16",
+        "temp": 26.95,
+        "ph": 8.09,
+        "health": 79.9,
+        "anomaly": 0
+      },
+      {
+        "date": "03-17",
+        "temp": 26.9,
+        "ph": 8.09,
+        "health": 80.9,
+        "anomaly": 0
+      }
+    ],
+    "anomaly_rows": [
+      {
+        "date": "2026-03-19",
+        "site": "Florida Keys NOAA Station",
+        "region": "Florida Keys",
+        "sst": 26.7,
+        "dhw": 0.0,
+        "ph": 8.07,
+        "health": 47
+      },
+      {
+        "date": "2026-03-19",
+        "site": "Flower Garden Banks NOAA Station",
+        "region": "Flower Garden Banks",
+        "sst": 22.56,
+        "dhw": 0.0,
+        "ph": 8.08,
+        "health": 66
+      },
+      {
+        "date": "2026-03-19",
+        "site": "Northern Bahamas NOAA Station",
+        "region": "Northern Bahamas",
+        "sst": 25.68,
+        "dhw": 0.0,
+        "ph": 8.08,
+        "health": 67
+      }
+    ],
+    "last_scheduler_refresh_at": "2026-03-19T03:05:18Z"
+  }
+}

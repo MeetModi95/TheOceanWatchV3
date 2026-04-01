@@ -5,7 +5,6 @@ from ..clients.noaa_client import (
     fetch_noaa_stations,
     fetch_noaa_data,
     fetch_noaa_timeseries,
-    get_latest_noaa_data_date,
 )
 from ..clients.allen_client import fetch_allen_data
 from ..core.noaa_cache import load_cache, save_cache, utc_now_str
@@ -52,7 +51,7 @@ def build_anomaly_rows(stations):
     for station in stations:
         try:
             noaa = fetch_noaa_data(station_id=station["id"])
-            allen = fetch_allen_data()
+            allen = fetch_allen_data(station_id=station["id"])
             health = calculate_reef_health(noaa, allen)
 
             is_anomaly = noaa["sst_anomaly"] > 1.0 or noaa["dhw"] > 4.0
@@ -78,7 +77,7 @@ def build_payload_for_station(station_id=None):
     stations = fetch_noaa_stations()
     noaa = fetch_noaa_data(station_id=station_id)
     noaa_series = fetch_noaa_timeseries(station_id=station_id)
-    allen = fetch_allen_data()
+    allen = fetch_allen_data(station_id=station_id)
 
     prediction = predict_bleaching_risk(noaa, allen)
     anomaly = detect_anomalies(noaa)
@@ -92,7 +91,7 @@ def build_payload_for_station(station_id=None):
     return {
         "status": "ok",
         "data_source_mode": "scheduled_cached",
-        "noaa_data_date": get_latest_noaa_data_date(),
+        "noaa_data_date": noaa["noaa_data_date"],
         "last_fetched_at": utc_now_str(),
         "last_refresh_status": "success",
         "last_refresh_error": None,
@@ -112,6 +111,7 @@ def build_payload_for_station(station_id=None):
             "hotspot": noaa["hotspot"],
             "sst_anomaly": noaa["sst_anomaly"],
         },
+        "allen": allen,
         "forecast": forecast,
         "prediction": prediction,
         "health": health,
@@ -144,6 +144,7 @@ def refresh_all_stations_cache():
             )
             cache[station_key] = payload
             refreshed.append(station_key)
+
         except NOAADataError as e:
             failed.append({"station": station_key, "error": str(e)})
 

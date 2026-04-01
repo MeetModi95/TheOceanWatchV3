@@ -10,7 +10,8 @@ import ReefHealthPage from "../pages/ReefHealthPage";
 import PreventionPage from "../pages/PreventionPage";
 import DashboardLayout from "../layouts/DashboardLayout";
 import ProtectedRoute from "./ProtectedRoute";
-
+import ForecastPage from "../pages/ForecastPage";
+import PredictionPage from "../pages/PredictionPage";
 export default function AppRouter() {
   return (
     <Routes>
@@ -31,6 +32,8 @@ export default function AppRouter() {
         <Route path="/anomaly" element={<AnomalyPage />} />
         <Route path="/reef-health" element={<ReefHealthPage />} />
         <Route path="/prevention" element={<PreventionPage />} />
+        <Route path="/forecast" element={<ForecastPage />} />
+        <Route path="/prediction" element={<PredictionPage />} />
       </Route>
     </Routes>
   );
