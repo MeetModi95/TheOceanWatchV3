@@ -1,0 +1,19 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+
+# Env
+.env
+
+# Data files (very important for your project)
+*.nc
+*.db
+*.log
+
+# OS
+.DS_Store

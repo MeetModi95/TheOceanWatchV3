@@ -1,0 +1,26 @@
+#start the backend
+python -m uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000
+
+#start the frontend
+python -m streamlit run frontend/version2.py
+
+#start the scheduler
+python scheduler/scheduler.py
+
+#start the pipeline
+python pipeline/run_pipeline.py
+
+#start the ml model
+python ml/model.py
+
+#start the database
+python backend/database.py
+
+#start the seed db
+python seed_db.py
+
+#start the api
+python backend/main.py
+
+#start the frontend
+python -m streamlit run frontend/version2.py
