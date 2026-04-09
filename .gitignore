@@ -1,19 +1,10 @@
-# Python
 .venv/
 venv/
+pipeline/venv/
 __pycache__/
 *.pyc
-
-# Node
-node_modules/
-
-# Env
 .env
-
-# Data files (very important for your project)
-*.nc
 *.db
 *.log
-
-# OS
+*.nc
 .DS_Store
