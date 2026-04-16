@@ -6,4 +6,8 @@ router = APIRouter()
 
 @router.post("/")
 def manual_refresh():
-    return refresh_all_stations_cache()
+    try:
+        refresh_all_stations_cache()
+        return {"status": "NOAA data refreshed successfully"}
+    except Exception as e:
+        return {"status": "error", "message": str(e)}
