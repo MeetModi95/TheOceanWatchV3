@@ -1,0 +1,12 @@
+{
+  "name": "coral-reef-dashboard",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:api": "cd apps/api && ../../.venv/bin/uvicorn app.main:app --reload --port 8000",
+    "dev:web": "cd apps/web && npm run dev"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
