@@ -1,8 +1,58 @@
+import { useEffect, useState } from "react";
 import MetricCard from "../components/MetricCard";
+import api from "../services/api";
 
 function OverviewPage() {
+  const [lastRefresh, setLastRefresh] = useState("");
+  const [refreshing, setRefreshing] = useState(false);
+
+  const fetchLastRefresh = async () => {
+    try {
+      const res = await api.get("/dashboard/last-refresh");
+      if (res.data?.last_refresh) {
+        const date = new Date(res.data.last_refresh);
+        setLastRefresh(date.toLocaleString());
+      }
+    } catch (e) {
+      console.error("Error fetching last refresh time", e);
+    }
+  };
+
+  const handleRefresh = async () => {
+    try {
+      setRefreshing(true);
+      await api.post("/refresh/");
+      await fetchLastRefresh();
+    } catch (e) {
+      console.error("Error refreshing NOAA data", e);
+    } finally {
+      setRefreshing(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchLastRefresh();
+  }, []);
+
   return (
     <div className="overview-page">
+      <div
+        style={{
+          marginBottom: "16px",
+          display: "flex",
+          gap: "12px",
+          alignItems: "center",
+        }}
+      >
+        <button onClick={handleRefresh}>
+          {refreshing ? "Refreshing..." : "Refresh NOAA Data"}
+        </button>
+
+        {lastRefresh && (
+          <p className="last-refresh-text">Last updated: {lastRefresh}</p>
+        )}
+      </div>
+
       <div className="kpi-grid">
         <MetricCard
           title="Avg Reef Health"

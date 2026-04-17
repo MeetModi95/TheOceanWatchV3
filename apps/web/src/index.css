@@ -668,3 +668,9 @@ img {
   background: rgba(255, 255, 255, 0.025);
   padding: 12px 8px 4px;
 }
+.last-refresh-text {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--primary);
+  font-weight: 600;
+}
