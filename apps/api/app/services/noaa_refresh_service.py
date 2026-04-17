@@ -1,3 +1,6 @@
+from datetime import datetime
+
+LAST_REFRESH_TIME = None
 from datetime import datetime, timezone
 
 from ..clients.noaa_client import (
@@ -156,7 +159,9 @@ def refresh_all_stations_cache():
                 )
 
     save_cache(cache)
-
+    
+    global LAST_REFRESH_TIME
+    LAST_REFRESH_TIME = datetime.utcnow().isoformat()
     return {
         "refreshed": refreshed,
         "failed": failed,
