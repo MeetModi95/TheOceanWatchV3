@@ -4,9 +4,8 @@ Ocean-themed dark UI with glassmorphism, custom KPI cards, and Plotly-dark chart
 """
 
 import streamlit as st
-import pandas as pd
-import pydeck as pdk
 import requests
+
 import plotly.express as px
 import plotly.graph_objects as go
 from datetime import datetime
@@ -29,7 +28,10 @@ API_URL = "http://localhost:8000"
 if "theme" not in st.session_state:
     st.session_state.theme = "dark"
 
-IS_DARK = st.session_state.theme == "dark"
+IS_DARK = st.session_state.theme 
+
+
+"dark"
 
 # ──────────────────────────────────────────────────────────────
 # Custom CSS — ocean dark theme
