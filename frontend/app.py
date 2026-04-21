@@ -1,794 +1,719 @@
-"""
-Coral Reef Health Monitor — Premium Streamlit Dashboard
-Ocean-themed dark UI with glassmorphism, custom KPI cards, and Plotly-dark charts.
-"""
-
 import streamlit as st
+<<<<<<< Updated upstream
+=======
+import pandas as pd
+>>>>>>> Stashed changes
 import requests
 
 import plotly.express as px
 import plotly.graph_objects as go
-from datetime import datetime
+from typing import Any, Dict, List, Optional
 
-# ──────────────────────────────────────────────────────────────
-# Page config
-# ──────────────────────────────────────────────────────────────
 st.set_page_config(
-    page_title="Coral Reef Health Monitor",
+    page_title="AI Ocean Data Site",
     page_icon="🌊",
     layout="wide",
-    initial_sidebar_state="expanded",
 )
 
 API_URL = "http://localhost:8000"
+REQUEST_TIMEOUT = 10
 
-# ──────────────────────────────────────────────────────────────
-# Theme state
-# ──────────────────────────────────────────────────────────────
-if "theme" not in st.session_state:
-    st.session_state.theme = "dark"
 
+<<<<<<< Updated upstream
 IS_DARK = st.session_state.theme 
 
 
 "dark"
+=======
+# ----------------------------
+# API HELPERS
+# ----------------------------
+def api_get(endpoint: str, params: Optional[Dict[str, Any]] = None) -> Any:
+    url = f"{API_URL}{endpoint}"
+    response = requests.get(url, params=params, timeout=REQUEST_TIMEOUT)
+    response.raise_for_status()
+    return response.json()
+>>>>>>> Stashed changes
 
-# ──────────────────────────────────────────────────────────────
-# Custom CSS — ocean dark theme
-# ──────────────────────────────────────────────────────────────
-_DARK_VARS = """
-    --bg-primary: #0b1120;
-    --bg-secondary: #111827;
-    --bg-card: rgba(17, 24, 39, 0.7);
-    --border-card: rgba(56, 189, 248, 0.15);
-    --text-primary: #f1f5f9;
-    --text-secondary: #94a3b8;
-    --accent-teal: #06b6d4;
-    --accent-cyan: #22d3ee;
-    --accent-emerald: #10b981;
-    --accent-amber: #f59e0b;
-    --accent-rose: #f43f5e;
-    --glass-bg: rgba(15, 23, 42, 0.6);
-    --glass-border: rgba(56, 189, 248, 0.12);
-    --bg-gradient: linear-gradient(145deg, #0b1120 0%, #0f172a 40%, #0c1929 100%);
-    --sidebar-bg: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
-    --header-gradient: linear-gradient(135deg, #06b6d4, #22d3ee, #38bdf8);
-    --kpi-sst-value: #fbbf24;
-    --kpi-ph-value: #a78bfa;
-    --kpi-health-value: #34d399;
-    --kpi-anomaly-value: #fb7185;
-    --footer-color: #475569;
-    --info-color: #475569;
-"""
 
-_LIGHT_VARS = """
-    --bg-primary: #f0f4f8;
-    --bg-secondary: #ffffff;
-    --bg-card: rgba(255, 255, 255, 0.85);
-    --border-card: rgba(6, 182, 212, 0.18);
-    --text-primary: #0f172a;
-    --text-secondary: #475569;
-    --accent-teal: #0891b2;
-    --accent-cyan: #06b6d4;
-    --accent-emerald: #059669;
-    --accent-amber: #d97706;
-    --accent-rose: #e11d48;
-    --glass-bg: rgba(255, 255, 255, 0.7);
-    --glass-border: rgba(6, 182, 212, 0.15);
-    --bg-gradient: linear-gradient(145deg, #e0f2fe 0%, #f0f9ff 40%, #ecfeff 100%);
-    --sidebar-bg: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
-    --header-gradient: linear-gradient(135deg, #0891b2, #0e7490, #155e75);
-    --kpi-sst-value: #b45309;
-    --kpi-ph-value: #7c3aed;
-    --kpi-health-value: #059669;
-    --kpi-anomaly-value: #e11d48;
-    --footer-color: #94a3b8;
-    --info-color: #64748b;
-"""
-
-_theme_vars = _DARK_VARS if IS_DARK else _LIGHT_VARS
-
-# Inject theme variables (f-string needed for interpolation)
-st.markdown(f"""
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-:root {{
-{_theme_vars}
-}}
-</style>
-""", unsafe_allow_html=True)
-
-# Inject CSS rules (regular string — no brace escaping needed)
-st.markdown("""
-<style>
-
-/* ── Global ── */
-html, body, .stApp, [data-testid="stAppViewContainer"] {
-    background: var(--bg-gradient) !important;
-    color: var(--text-primary) !important;
-    font-family: 'Inter', sans-serif !important;
-}
-[data-testid="stHeader"] { background: transparent !important; }
-
-/* ── Sidebar ── */
-[data-testid="stSidebar"] {
-    background: var(--sidebar-bg) !important;
-    border-right: 1px solid var(--glass-border) !important;
-}
-[data-testid="stSidebar"] * {
-    color: var(--text-primary) !important;
-    font-family: 'Inter', sans-serif !important;
-}
-[data-testid="stSidebar"] .stSlider > div > div > div {
-    background: var(--accent-teal) !important;
-}
-
-/* ── Tabs ── */
-.stTabs [data-baseweb="tab-list"] {
-    gap: 8px;
-    background: transparent !important;
-    border-bottom: 1px solid rgba(56, 189, 248, 0.1);
-    padding-bottom: 0;
-}
-.stTabs [data-baseweb="tab"] {
-    background: transparent !important;
-    color: var(--text-secondary) !important;
-    border: none !important;
-    font-weight: 500;
-    font-size: 0.95rem;
-    padding: 10px 20px;
-    border-radius: 8px 8px 0 0;
-    transition: all 0.3s ease;
-}
-.stTabs [data-baseweb="tab"]:hover {
-    color: var(--accent-cyan) !important;
-    background: rgba(6, 182, 212, 0.06) !important;
-}
-.stTabs [aria-selected="true"] {
-    color: var(--accent-cyan) !important;
-    border-bottom: 2px solid var(--accent-cyan) !important;
-    background: rgba(6, 182, 212, 0.08) !important;
-}
-/* hide default tab highlight bar */
-.stTabs [data-baseweb="tab-highlight"] { display: none; }
-
-/* ── Metric cards (default st.metric override) ── */
-[data-testid="stMetric"] {
-    background: var(--bg-card);
-    backdrop-filter: blur(12px);
-    border: 1px solid var(--border-card);
-    border-radius: 14px;
-    padding: 18px 20px;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-[data-testid="stMetric"]:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 30px rgba(6, 182, 212, 0.12);
-}
-[data-testid="stMetric"] label {
-    color: var(--text-secondary) !important;
-    font-size: 0.82rem !important;
-    font-weight: 500 !important;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-}
-[data-testid="stMetric"] [data-testid="stMetricValue"] {
-    color: var(--text-primary) !important;
-    font-weight: 700 !important;
-    font-size: 1.75rem !important;
-}
-
-/* ── DataFrame / tables ── */
-[data-testid="stDataFrame"], .stDataFrame {
-    background: var(--bg-card) !important;
-    border: 1px solid var(--glass-border) !important;
-    border-radius: 12px !important;
-    overflow: hidden;
-}
-
-/* ── Alerts (st.success, st.warning, st.error, st.info) ── */
-.stAlert {
-    border-radius: 10px !important;
-    border: none !important;
-    font-family: 'Inter', sans-serif !important;
-}
-
-/* ── Dividers ── */
-hr {
-    border-color: rgba(56, 189, 248, 0.08) !important;
-}
-
-/* ── Custom KPI card ── */
-.kpi-row {
-    display: flex;
-    gap: 16px;
-    margin-bottom: 24px;
-}
-.kpi-card {
-    flex: 1;
-    background: var(--bg-card);
-    backdrop-filter: blur(16px);
-    border: 1px solid var(--border-card);
-    border-radius: 16px;
-    padding: 22px 24px;
-    text-align: center;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    position: relative;
-    overflow: hidden;
-}
-.kpi-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 40px rgba(6, 182, 212, 0.15);
-}
-.kpi-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 3px;
-    border-radius: 16px 16px 0 0;
-}
-.kpi-card .kpi-icon { font-size: 1.8rem; margin-bottom: 6px; }
-.kpi-card .kpi-label {
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: #94a3b8;
-    margin-bottom: 4px;
-    font-weight: 500;
-}
-.kpi-card .kpi-value {
-    font-size: 2rem;
-    font-weight: 700;
-    color: #f1f5f9;
-}
-.kpi-sst::before { background: linear-gradient(90deg, #f59e0b, #f97316); }
-.kpi-ph::before  { background: linear-gradient(90deg, #8b5cf6, #6366f1); }
-.kpi-health::before { background: linear-gradient(90deg, #10b981, #06b6d4); }
-.kpi-anomaly::before { background: linear-gradient(90deg, #f43f5e, #e11d48); }
-
-.kpi-sst .kpi-value { color: var(--kpi-sst-value); }
-.kpi-ph .kpi-value  { color: var(--kpi-ph-value); }
-.kpi-health .kpi-value { color: var(--kpi-health-value); }
-.kpi-anomaly .kpi-value { color: var(--kpi-anomaly-value); }
-
-/* ── Status badges ── */
-.status-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 20px;
-    border-radius: 50px;
-    font-weight: 600;
-    font-size: 0.9rem;
-}
-.status-normal {
-    background: rgba(16, 185, 129, 0.12);
-    color: #34d399;
-    border: 1px solid rgba(16, 185, 129, 0.25);
-}
-.status-anomaly {
-    background: rgba(244, 63, 94, 0.12);
-    color: #fb7185;
-    border: 1px solid rgba(244, 63, 94, 0.25);
-    animation: pulse-red 2s infinite;
-}
-@keyframes pulse-red {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.3); }
-    50% { box-shadow: 0 0 0 8px rgba(244, 63, 94, 0); }
-}
-
-/* ── Header ── */
-.dashboard-header {
-    text-align: center;
-    padding: 20px 0 10px 0;
-}
-.dashboard-header h1 {
-    font-size: 2.2rem;
-    font-weight: 700;
-    background: var(--header-gradient);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    margin-bottom: 4px;
-}
-.dashboard-header p {
-    color: var(--info-color);
-    font-size: 0.95rem;
-    font-weight: 400;
-}
-
-/* ── Footer ── */
-.dashboard-footer {
-    text-align: center;
-    padding: 30px 0 10px 0;
-    border-top: 1px solid rgba(56, 189, 248, 0.08);
-    margin-top: 40px;
-    color: var(--footer-color);
-    font-size: 0.8rem;
-}
-.dashboard-footer a { color: #06b6d4; text-decoration: none; }
-
-/* ── Anomaly summary card ── */
-.anomaly-summary {
-    background: linear-gradient(135deg, rgba(244,63,94,0.08) 0%, rgba(239,68,68,0.04) 100%);
-    border: 1px solid rgba(244, 63, 94, 0.18);
-    border-radius: 14px;
-    padding: 20px 26px;
-    margin-bottom: 18px;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-}
-.anomaly-summary .anomaly-count {
-    font-size: 2.4rem;
-    font-weight: 700;
-    color: #fb7185;
-}
-.anomaly-summary .anomaly-label {
-    font-size: 0.9rem;
-    color: #94a3b8;
-}
-
-/* ── Section subheadings ── */
-.section-subhead {
-    color: #64748b;
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    font-weight: 600;
-    margin: 20px 0 10px 0;
-}
-</style>
-""", unsafe_allow_html=True)
-
-# ──────────────────────────────────────────────────────────────
-# Header
-# ──────────────────────────────────────────────────────────────
-st.markdown("""
-<div class="dashboard-header">
-    <h1>🌊 Coral Reef Health Monitor</h1>
-    <p>Real-time AI-powered ocean health monitoring &nbsp;·&nbsp; Powered by NOAA &amp; Machine Learning</p>
-</div>
-""", unsafe_allow_html=True)
-
-# ──────────────────────────────────────────────────────────────
-# Sidebar
-# ──────────────────────────────────────────────────────────────
-with st.sidebar:
-    st.markdown("### ⚙️ Dashboard Settings")
-    st.markdown("---")
-
-    # Theme toggle
-    theme_label = "🌙 Dark Mode" if IS_DARK else "☀️ Light Mode"
-    if st.button(theme_label, use_container_width=True, key="theme_toggle"):
-        st.session_state.theme = "light" if IS_DARK else "dark"
-        st.rerun()
-
-    st.markdown("")
-    time_range = st.slider("📅 Days to display", 1, 90, 30)
-    st.markdown("")
-    refresh_interval = st.selectbox("🔄 Refresh interval", ["5s", "30s", "1m", "5m"])
-
-    # Reef status indicator
-    st.markdown("---")
-    st.markdown("### 🐠 System Status")
+def safe_api_get(endpoint: str, params: Optional[Dict[str, Any]] = None) -> Any:
     try:
-        health = requests.get(f"{API_URL}/health", timeout=3).json()
-        st.markdown(f"**API:** 🟢 Online")
+        return api_get(endpoint, params=params)
+    except requests.exceptions.RequestException as e:
+        st.error(f"API request failed for {endpoint}: {e}")
+        return None
+    except ValueError as e:
+        st.error(f"Invalid JSON response from {endpoint}: {e}")
+        return None
+
+
+# ----------------------------
+# DATA NORMALIZATION HELPERS
+# ----------------------------
+def to_dataframe(data: Any) -> pd.DataFrame:
+    if isinstance(data, list):
+        return pd.DataFrame(data)
+    if isinstance(data, dict):
+        if "data" in data and isinstance(data["data"], list):
+            return pd.DataFrame(data["data"])
+        return pd.DataFrame([data])
+    return pd.DataFrame()
+
+
+def find_first_existing(df: pd.DataFrame, candidates: List[str]) -> Optional[str]:
+    for col in candidates:
+        if col in df.columns:
+            return col
+    return None
+
+
+def parse_dates_if_present(df: pd.DataFrame) -> pd.DataFrame:
+    date_col = find_first_existing(df, ["date", "timestamp", "datetime", "created_at"])
+    if date_col:
+        df[date_col] = pd.to_datetime(df[date_col], errors="coerce")
+        df = df.sort_values(by=date_col)
+    return df
+
+
+def bool_series(df: pd.DataFrame, col_name: str) -> pd.Series:
+    if col_name not in df.columns:
+        return pd.Series(dtype=bool)
+
+    col = df[col_name]
+
+    if pd.api.types.is_bool_dtype(col):
+        return col.fillna(False)
+
+    normalized = (
+        col.astype(str)
+        .str.strip()
+        .str.lower()
+        .map(
+            {
+                "true": True,
+                "1": True,
+                "yes": True,
+                "y": True,
+                "false": False,
+                "0": False,
+                "no": False,
+                "n": False,
+            }
+        )
+    )
+
+    return normalized.fillna(False)
+
+
+def safe_metric_value(value: Any, decimals: int = 2) -> str:
+    try:
+        if value is None or pd.isna(value):
+            return "N/A"
+        return f"{float(value):.{decimals}f}"
     except Exception:
-        st.markdown(f"**API:** 🔴 Offline")
-    st.markdown(f"**Updated:** {datetime.now().strftime('%H:%M:%S')}")
+        return str(value)
 
-    st.markdown("---")
-    st.markdown(
-        f"<div style='color:var(--footer-color); font-size:0.75rem; padding-top:10px;'>"
-        "Data: NOAA CRW · Allen Coral Atlas<br>"
-        "ML: LSTM + Isolation Forest<br>"
-        "v1.0.0"
-        "</div>",
-        unsafe_allow_html=True,
-    )
 
-# ──────────────────────────────────────────────────────────────
-# Plotly theme helper (adapts to light / dark)
-# ──────────────────────────────────────────────────────────────
-if IS_DARK:
-    PLOTLY_LAYOUT = dict(
-        template="plotly_dark",
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(family="Inter, sans-serif", color="#94a3b8"),
-        title_font=dict(size=15, color="#e2e8f0"),
-        margin=dict(l=40, r=20, t=50, b=40),
-        xaxis=dict(gridcolor="rgba(56,189,248,0.06)", showline=False),
-        yaxis=dict(gridcolor="rgba(56,189,248,0.06)", showline=False),
-        hoverlabel=dict(
-            bgcolor="#1e293b",
-            bordercolor="rgba(56,189,248,0.2)",
-            font=dict(color="#e2e8f0", family="Inter"),
-        ),
-    )
-else:
-    PLOTLY_LAYOUT = dict(
-        template="plotly_white",
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(family="Inter, sans-serif", color="#334155"),
-        title_font=dict(size=15, color="#0f172a"),
-        margin=dict(l=40, r=20, t=50, b=40),
-        xaxis=dict(gridcolor="rgba(6,182,212,0.08)", showline=False),
-        yaxis=dict(gridcolor="rgba(6,182,212,0.08)", showline=False),
-        hoverlabel=dict(
-            bgcolor="#ffffff",
-            bordercolor="rgba(6,182,212,0.25)",
-            font=dict(color="#0f172a", family="Inter"),
-        ),
-    )
+# ----------------------------
+# UI STYLING
+# ----------------------------
+st.markdown(
+    """
+    <style>
+    /* ===== IMPORT GOOGLE FONT ===== */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
-MAP_STYLE = (
-    "https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json"
-    if IS_DARK
-    else "https://basemaps.cartocdn.com/gl/positron-gl-style/style.json"
+    /* ===== GLOBAL ===== */
+    .stApp {
+        background: linear-gradient(160deg, #070d1a 0%, #0c1929 40%, #0e2240 100%);
+        font-family: 'Inter', sans-serif;
+    }
+
+    /* Force all text to be highly readable */
+    .stApp, .stApp p, .stApp span, .stApp label, .stApp div {
+        color: #e8ecf1 !important;
+    }
+
+    /* ===== HEADINGS ===== */
+    .main-title {
+        font-size: 2.6rem;
+        font-weight: 800;
+        margin-bottom: 0.2rem;
+        background: linear-gradient(135deg, #00d4ff, #00ffd5);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    .subtitle {
+        color: #b0c4d8 !important;
+        font-size: 1.05rem;
+        margin-bottom: 1.5rem;
+        font-weight: 400;
+    }
+
+    h1, h2, h3, .stSubheader, [data-testid="stSubheader"] {
+        color: #ffffff !important;
+        font-weight: 700 !important;
+    }
+
+    /* ===== METRIC CARDS ===== */
+    [data-testid="stMetric"] {
+        background: rgba(13, 25, 50, 0.7);
+        border: 1px solid rgba(0, 212, 255, 0.2);
+        border-radius: 14px;
+        padding: 16px 20px;
+        backdrop-filter: blur(10px);
+        transition: all 0.3s ease;
+    }
+    [data-testid="stMetric"]:hover {
+        border-color: rgba(0, 212, 255, 0.5);
+        box-shadow: 0 0 20px rgba(0, 212, 255, 0.12);
+        transform: translateY(-2px);
+    }
+    [data-testid="stMetricLabel"] {
+        color: #7eb8d8 !important;
+        font-size: 0.82rem !important;
+        font-weight: 600 !important;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    [data-testid="stMetricValue"] {
+        color: #ffffff !important;
+        font-size: 1.8rem !important;
+        font-weight: 700 !important;
+    }
+    [data-testid="stMetricDelta"] {
+        color: #00ffd5 !important;
+    }
+
+    /* ===== CUSTOM CARD ===== */
+    .card {
+        background: rgba(16, 30, 56, 0.65);
+        border: 1px solid rgba(0, 212, 255, 0.15);
+        border-radius: 16px;
+        padding: 22px;
+        margin-bottom: 16px;
+        backdrop-filter: blur(8px);
+    }
+
+    /* ===== TABS ===== */
+    .stTabs [data-baseweb="tab-list"] {
+        background: rgba(10, 20, 40, 0.6);
+        border-radius: 12px;
+        padding: 4px;
+        gap: 4px;
+    }
+    .stTabs [data-baseweb="tab"] {
+        color: #8fa8c8 !important;
+        font-weight: 600 !important;
+        border-radius: 8px;
+        padding: 8px 18px;
+        transition: all 0.2s ease;
+    }
+    .stTabs [data-baseweb="tab"]:hover {
+        color: #ffffff !important;
+        background: rgba(0, 212, 255, 0.08);
+    }
+    .stTabs [aria-selected="true"] {
+        color: #00d4ff !important;
+        background: rgba(0, 212, 255, 0.12) !important;
+        border-bottom: 2px solid #00d4ff !important;
+    }
+
+    /* ===== SIDEBAR ===== */
+    [data-testid="stSidebar"] {
+        background: linear-gradient(180deg, #0a1628 0%, #0d1f35 100%) !important;
+        border-right: 1px solid rgba(0, 212, 255, 0.15);
+    }
+    [data-testid="stSidebar"] h1,
+    [data-testid="stSidebar"] h2,
+    [data-testid="stSidebar"] h3 {
+        color: #00d4ff !important;
+    }
+    [data-testid="stSidebar"] label,
+    [data-testid="stSidebar"] p,
+    [data-testid="stSidebar"] span {
+        color: #c0d4e8 !important;
+    }
+
+    /* ===== SUCCESS / WARNING / ERROR ALERTS ===== */
+    .stAlert {
+        border-radius: 10px !important;
+        font-weight: 500 !important;
+    }
+    [data-testid="stAlert"] p {
+        font-size: 0.95rem !important;
+    }
+
+    /* ===== DATAFRAME ===== */
+    .stDataFrame {
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    /* ===== EXPANDER ===== */
+    .streamlit-expanderHeader {
+        color: #c0d8f0 !important;
+        font-weight: 600 !important;
+        background: rgba(13, 25, 50, 0.5);
+        border-radius: 10px;
+    }
+
+    /* ===== SLIDER / SELECT ===== */
+    .stSlider > div > div > div > div {
+        background-color: #00d4ff !important;
+    }
+
+    /* ===== DIVIDER ===== */
+    hr {
+        border-color: rgba(0, 212, 255, 0.15) !important;
+    }
+
+    /* ===== CAPTION ===== */
+    .stCaption, caption, small {
+        color: #6b8aaa !important;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
 )
 
-TOOLTIP_BG = "#1e293b" if IS_DARK else "#ffffff"
-TOOLTIP_TEXT = "#e2e8f0" if IS_DARK else "#0f172a"
-TOOLTIP_BORDER = "rgba(56,189,248,0.2)" if IS_DARK else "rgba(6,182,212,0.25)"
+st.markdown('<div class="main-title">🌊 AI Ocean Data Site</div>', unsafe_allow_html=True)
+st.markdown(
+    '<div class="subtitle">Real-time coral reef health monitoring using live API data, anomaly detection, and predictions</div>',
+    unsafe_allow_html=True,
+)
 
-COLORS = {
-    "teal": "#06b6d4" if IS_DARK else "#0891b2",
-    "cyan": "#22d3ee" if IS_DARK else "#06b6d4",
-    "emerald": "#10b981" if IS_DARK else "#059669",
-    "amber": "#f59e0b" if IS_DARK else "#d97706",
-    "rose": "#f43f5e" if IS_DARK else "#e11d48",
-    "violet": "#8b5cf6" if IS_DARK else "#7c3aed",
-}
+with st.sidebar:
+    st.header("Settings")
+    days = st.slider("Days to display", min_value=7, max_value=90, value=30, step=1)
+    auto_refresh = st.selectbox("Refresh interval", ["Manual", "30s", "1m", "5m"], index=0)
+    st.caption(f"Backend API: {API_URL}")
 
-# ──────────────────────────────────────────────────────────────
-# Tabs
-# ──────────────────────────────────────────────────────────────
-tabs = st.tabs(["🏠 Overview", "🗺️ Map View", "📈 Analytics", "⚠️ Anomalies"])
 
-# ═══════════════════════════════════════════════════════════════
-# TAB 1 — Overview
-# ═══════════════════════════════════════════════════════════════
+# ----------------------------
+# LOAD LIVE DATA
+# ----------------------------
+health_resp = safe_api_get("/health")
+stats_resp = safe_api_get("/stats")
+latest_resp = safe_api_get("/data/latest")
+timeseries_resp = safe_api_get("/data/timeseries", params={"days": days})
+anomalies_resp = safe_api_get("/data/anomalies")
+
+timeseries_df = parse_dates_if_present(to_dataframe(timeseries_resp))
+anomalies_df = parse_dates_if_present(to_dataframe(anomalies_resp))
+
+# Identify common columns defensively
+date_col = find_first_existing(timeseries_df, ["date", "timestamp", "datetime", "created_at"])
+sst_col = find_first_existing(timeseries_df, ["sst", "temperature", "sea_surface_temp"])
+ph_col = find_first_existing(timeseries_df, ["ph", "pH"])
+dhw_col = find_first_existing(timeseries_df, ["dhw"])
+health_col = find_first_existing(timeseries_df, ["health_score", "reef_health_score", "score"])
+anomaly_col = find_first_existing(timeseries_df, ["anomaly", "is_anomaly"])
+forecast_ph_col = find_first_existing(timeseries_df, ["forecast_ph", "predicted_ph"])
+forecast_sst_col = find_first_existing(timeseries_df, ["forecast_sst", "predicted_sst"])
+lat_col = find_first_existing(timeseries_df, ["latitude", "lat"])
+lon_col = find_first_existing(timeseries_df, ["longitude", "lon", "lng"])
+
+anomaly_count = 0
+if anomaly_col and not timeseries_df.empty:
+    anomaly_count = int(bool_series(timeseries_df, anomaly_col).sum())
+elif isinstance(stats_resp, dict):
+    anomaly_count = int(stats_resp.get("anomalies_detected", 0) or 0)
+
+# ----------------------------
+# TOP STATUS ROW
+# ----------------------------
+col_a, col_b, col_c, col_d = st.columns(4)
+
+with col_a:
+    server_status = "Online" if isinstance(health_resp, dict) else "Offline"
+    st.metric("Backend Status", server_status)
+
+with col_b:
+    avg_sst = None
+    if isinstance(stats_resp, dict):
+        avg_sst = stats_resp.get("avg_sst")
+    elif sst_col and not timeseries_df.empty:
+        avg_sst = timeseries_df[sst_col].mean()
+    st.metric("Avg SST (°C)", safe_metric_value(avg_sst, 2))
+
+with col_c:
+    avg_ph = None
+    if isinstance(stats_resp, dict):
+        avg_ph = stats_resp.get("avg_ph")
+    elif ph_col and not timeseries_df.empty:
+        avg_ph = timeseries_df[ph_col].mean()
+    st.metric("Avg pH", safe_metric_value(avg_ph, 2))
+
+with col_d:
+    avg_health = None
+    if isinstance(stats_resp, dict):
+        avg_health = stats_resp.get("avg_health_score")
+    elif health_col and not timeseries_df.empty:
+        avg_health = timeseries_df[health_col].mean()
+    st.metric("Avg Health Score", safe_metric_value(avg_health, 1))
+
+col_e, col_f = st.columns(2)
+with col_e:
+    st.metric("Anomalies Detected", anomaly_count)
+
+with col_f:
+    latest_date = "N/A"
+    if isinstance(latest_resp, dict):
+        latest_date = latest_resp.get("date") or latest_resp.get("timestamp") or "N/A"
+    st.metric("Latest Observation", str(latest_date))
+
+
+tabs = st.tabs(
+    [
+        "Overview",
+        "Live Trends",
+        "Predictions",
+        "Anomalies",
+        "Map View",
+        "Raw Data",
+    ]
+)
+
+# ----------------------------
+# TAB 1: OVERVIEW
+# ----------------------------
 with tabs[0]:
-    try:
-        stats = requests.get(f"{API_URL}/stats", timeout=5).json()
+    st.markdown('<div class="card">', unsafe_allow_html=True)
+    st.subheader("Current Reef Condition")
 
-        # Custom KPI row
-        st.markdown(f"""
-        <div class="kpi-row">
-            <div class="kpi-card kpi-sst">
-                <div class="kpi-icon">🌡️</div>
-                <div class="kpi-label">Avg Sea Surface Temp</div>
-                <div class="kpi-value">{stats['avg_sst']:.2f}°C</div>
-            </div>
-            <div class="kpi-card kpi-ph">
-                <div class="kpi-icon">🧪</div>
-                <div class="kpi-label">Avg Ocean pH</div>
-                <div class="kpi-value">{stats['avg_ph']:.2f}</div>
-            </div>
-            <div class="kpi-card kpi-health">
-                <div class="kpi-icon">💚</div>
-                <div class="kpi-label">Avg Health Score</div>
-                <div class="kpi-value">{stats['avg_health_score']:.1f}%</div>
-            </div>
-            <div class="kpi-card kpi-anomaly">
-                <div class="kpi-icon">⚠️</div>
-                <div class="kpi-label">Anomalies Detected</div>
-                <div class="kpi-value">{stats['anomalies_detected']}</div>
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
-    except Exception:
-        st.error("⚡ Unable to connect to API — is the backend running on port 8000?")
+    latest_df = to_dataframe(latest_resp)
+    if isinstance(latest_resp, dict) and latest_resp:
+        c1, c2, c3, c4 = st.columns(4)
 
-    # Latest reading
-    try:
-        latest = requests.get(f"{API_URL}/data/latest", timeout=5).json()
-        if "error" not in latest:
-            st.markdown('<div class="section-subhead">Latest Reading</div>', unsafe_allow_html=True)
-            col1, col2, col3 = st.columns([2, 2, 1])
-            with col1:
-                st.markdown(
-                    f'<span class="status-badge status-normal">📅 &nbsp;{latest.get("date", "N/A")}</span>',
-                    unsafe_allow_html=True,
-                )
-            with col2:
-                if latest.get("anomaly"):
-                    st.markdown(
-                        '<span class="status-badge status-anomaly">🔴 &nbsp;ANOMALY DETECTED</span>',
-                        unsafe_allow_html=True,
-                    )
-                else:
-                    st.markdown(
-                        '<span class="status-badge status-normal">🟢 &nbsp;All Systems Normal</span>',
-                        unsafe_allow_html=True,
-                    )
-            with col3:
-                st.markdown(
-                    f"<div style='text-align:right;color:#64748b;padding-top:10px;font-size:0.85rem;'>"
-                    f"SST <b style='color:#fbbf24'>{latest.get('sst', 'N/A')}°C</b> &nbsp; "
-                    f"pH <b style='color:#a78bfa'>{latest.get('ph', 'N/A')}</b></div>",
-                    unsafe_allow_html=True,
-                )
-    except Exception:
-        pass
+        latest_sst = latest_resp.get("sst", latest_resp.get("temperature"))
+        latest_ph = latest_resp.get("ph")
+        latest_health = latest_resp.get("health_score", latest_resp.get("reef_health_score"))
+        latest_anomaly = latest_resp.get("anomaly", latest_resp.get("is_anomaly"))
 
-    # Quick mini-chart in overview (SST sparkline)
-    try:
-        ts_data = requests.get(f"{API_URL}/data/timeseries?days=14", timeout=5).json()
-        if isinstance(ts_data, list) and ts_data:
-            df_mini = pd.DataFrame(ts_data)
-            df_mini["date"] = pd.to_datetime(df_mini["date"])
-            # aggregate by date for a clean sparkline
-            df_agg = df_mini.groupby("date").agg({"sst": "mean", "health_score": "mean"}).reset_index()
+        with c1:
+            st.metric("Latest SST (°C)", safe_metric_value(latest_sst, 2))
+        with c2:
+            st.metric("Latest pH", safe_metric_value(latest_ph, 2))
+        with c3:
+            st.metric("Latest Health Score", safe_metric_value(latest_health, 1))
+        with c4:
+            anomaly_text = "Yes" if str(latest_anomaly).lower() in ["true", "1", "yes"] else "No"
+            st.metric("Current Anomaly", anomaly_text)
 
-            st.markdown('<div class="section-subhead">14-Day Trend</div>', unsafe_allow_html=True)
-            col1, col2 = st.columns(2)
-            with col1:
-                fig = go.Figure()
-                fig.add_trace(go.Scatter(
-                    x=df_agg["date"], y=df_agg["sst"],
-                    mode="lines",
-                    fill="tozeroy",
-                    line=dict(color=COLORS["amber"], width=2),
-                    fillcolor="rgba(245,158,11,0.08)",
-                    name="SST",
-                ))
-                fig.update_layout(
-                    **PLOTLY_LAYOUT,
-                    title="Sea Surface Temperature (°C)",
-                    height=220,
-                    showlegend=False,
-                    margin=dict(l=40, r=10, t=40, b=30),
-                )
-                st.plotly_chart(fig, use_container_width=True)
+        if latest_anomaly in [True, "true", "True", 1, "1", "yes", "Yes"]:
+            st.warning("⚠️ Latest record is flagged as an anomaly.")
+        else:
+            st.success("✅ Latest record appears normal.")
+    else:
+        st.info("No latest live data available.")
 
-            with col2:
-                fig2 = go.Figure()
-                fig2.add_trace(go.Scatter(
-                    x=df_agg["date"], y=df_agg["health_score"],
-                    mode="lines",
-                    fill="tozeroy",
-                    line=dict(color=COLORS["emerald"], width=2),
-                    fillcolor="rgba(16,185,129,0.08)",
-                    name="Health",
-                ))
-                fig2.update_layout(
-                    **PLOTLY_LAYOUT,
-                    title="Reef Health Score (%)",
-                    height=220,
-                    showlegend=False,
-                    margin=dict(l=40, r=10, t=40, b=30),
-                )
-                st.plotly_chart(fig2, use_container_width=True)
-    except Exception:
-        pass
+    st.markdown("</div>", unsafe_allow_html=True)
 
-# ═══════════════════════════════════════════════════════════════
-# TAB 2 — Map View
-# ═══════════════════════════════════════════════════════════════
+    if not timeseries_df.empty and date_col:
+        st.markdown('<div class="card">', unsafe_allow_html=True)
+        st.subheader("Health Trend Snapshot")
+
+        if health_col:
+            fig = px.line(
+                timeseries_df,
+                x=date_col,
+                y=health_col,
+                title="Reef Health Score Over Time",
+                markers=True,
+            )
+            fig.update_layout(template="plotly_dark", height=400)
+            st.plotly_chart(fig, use_container_width=True)
+        else:
+            st.info("Health score column not available in timeseries response.")
+        st.markdown("</div>", unsafe_allow_html=True)
+
+
+# ----------------------------
+# TAB 2: LIVE TRENDS
+# ----------------------------
 with tabs[1]:
-    try:
-        data = requests.get(f"{API_URL}/data/timeseries?days={time_range}", timeout=10).json()
+    if timeseries_df.empty or not date_col:
+        st.info("No live timeseries data available.")
+    else:
+        row1_col1, row1_col2 = st.columns(2)
+        row2_col1, row2_col2 = st.columns(2)
 
-        if isinstance(data, list) and data:
-            df = pd.DataFrame(data)
-
-            def _health_color(score):
-                t = max(0, min(score, 100)) / 100
-                r = int(255 * (1 - t))
-                g = int(200 * t)
-                return [r, g, 80, 190]
-
-            df["color"] = df["health_score"].apply(_health_color)
-
-            # Deduplicate to latest reading per site for cleaner map
-            df_map = df.sort_values("date", ascending=False).drop_duplicates(
-                subset=["latitude", "longitude"], keep="first"
-            )
-
-            n_sites = df_map.shape[0]
-            n_regions = df_map["region"].nunique() if "region" in df_map.columns else "?"
-
-            st.pydeck_chart(
-                pdk.Deck(
-                    map_style=MAP_STYLE,
-                    initial_view_state=pdk.ViewState(
-                        latitude=24.5,
-                        longitude=-82.0,
-                        zoom=3.8,
-                        pitch=25,
-                    ),
-                    layers=[
-                        pdk.Layer(
-                            "ScatterplotLayer",
-                            data=df_map,
-                            get_position="[longitude, latitude]",
-                            get_color="color",
-                            get_radius=35000,
-                            radius_min_pixels=5,
-                            radius_max_pixels=18,
-                            pickable=True,
-                            opacity=0.9,
-                        )
-                    ],
-                    tooltip={
-                        "html": (
-                            "<div style='font-family:Inter,sans-serif;padding:10px;min-width:180px;'>"
-                            "<b style='color:#22d3ee;font-size:1rem;'>🌊 {site_name}</b><br/>"
-                            "<span style='color:#64748b;font-size:0.8rem;'>{region}</span><hr style='border-color:rgba(56,189,248,0.15);margin:6px 0;'/>"
-                            "<span style='color:#94a3b8;'>SST:</span> <b style='color:#fbbf24;'>{sst} °C</b><br/>"
-                            "<span style='color:#94a3b8;'>pH:</span> <b style='color:#a78bfa;'>{ph}</b><br/>"
-                            "<span style='color:#94a3b8;'>DHW:</span> <b>{dhw}</b><br/>"
-                            "<span style='color:#94a3b8;'>Health:</span> <b style='color:#34d399;'>{health_score}%</b>"
-                            "</div>"
-                        ),
-                        "style": {
-                            "backgroundColor": TOOLTIP_BG,
-                            "color": TOOLTIP_TEXT,
-                            "border": f"1px solid {TOOLTIP_BORDER}",
-                            "borderRadius": "12px",
-                        },
-                    },
-                ),
-                height=550,
-            )
-
-            # Legend & stats
-            st.markdown(
-                f"<div style='display:flex;gap:24px;justify-content:center;padding:12px 0;color:#64748b;font-size:0.8rem;'>"
-                f"<span>🟢 Healthy (&gt;70)</span>"
-                f"<span>🟡 Moderate (40–70)</span>"
-                f"<span>🔴 Critical (&lt;40)</span>"
-                f"<span style='margin-left:20px;'>📍 <b style='color:#e2e8f0;'>{n_sites}</b> sites across <b style='color:#e2e8f0;'>{n_regions}</b> U.S. reef regions</span>"
-                f"</div>",
-                unsafe_allow_html=True,
-            )
-        else:
-            st.warning("No spatial data available")
-    except Exception as e:
-        st.error(f"Map error: {e}")
-
-# ═══════════════════════════════════════════════════════════════
-# TAB 3 — Analytics
-# ═══════════════════════════════════════════════════════════════
-with tabs[2]:
-    try:
-        data = requests.get(f"{API_URL}/data/timeseries?days={time_range}", timeout=10).json()
-
-        if isinstance(data, list) and data:
-            df = pd.DataFrame(data)
-            df["date"] = pd.to_datetime(df["date"])
-            df_agg = df.groupby("date").agg(
-                sst=("sst", "mean"),
-                ph=("ph", "mean"),
-                health_score=("health_score", "mean"),
-            ).reset_index()
-
-            col1, col2 = st.columns(2)
-
-            # SST
-            with col1:
-                fig_sst = go.Figure()
-                fig_sst.add_trace(go.Scatter(
-                    x=df_agg["date"], y=df_agg["sst"],
-                    mode="lines",
-                    line=dict(color=COLORS["amber"], width=2.5),
-                    fill="tozeroy",
-                    fillcolor="rgba(245,158,11,0.06)",
-                    name="SST",
-                ))
-                fig_sst.update_layout(**PLOTLY_LAYOUT, title="🌡️ Sea Surface Temperature (°C)", height=320)
-                st.plotly_chart(fig_sst, use_container_width=True)
-
-            # pH
-            with col2:
-                fig_ph = go.Figure()
-                fig_ph.add_trace(go.Scatter(
-                    x=df_agg["date"], y=df_agg["ph"],
-                    mode="lines",
-                    line=dict(color=COLORS["violet"], width=2.5),
-                    fill="tozeroy",
-                    fillcolor="rgba(139,92,246,0.06)",
-                    name="pH",
-                ))
-                fig_ph.update_layout(**PLOTLY_LAYOUT, title="🧪 Ocean pH Level", height=320)
-                st.plotly_chart(fig_ph, use_container_width=True)
-
-            col1, col2 = st.columns(2)
-
-            # Health Score
-            with col1:
-                fig_health = go.Figure()
-                fig_health.add_trace(go.Scatter(
-                    x=df_agg["date"], y=df_agg["health_score"],
-                    mode="lines",
-                    line=dict(color=COLORS["emerald"], width=2.5),
-                    fill="tozeroy",
-                    fillcolor="rgba(16,185,129,0.06)",
-                    name="Health",
-                ))
-                fig_health.update_layout(**PLOTLY_LAYOUT, title="💚 Reef Health Score (%)", height=320)
-                st.plotly_chart(fig_health, use_container_width=True)
-
-            # Anomaly distribution donut
-            with col2:
-                anomaly_counts = df["anomaly"].value_counts()
-                labels = ["Normal" if not x else "Anomaly" for x in anomaly_counts.index]
-                colors = [COLORS["teal"] if l == "Normal" else COLORS["rose"] for l in labels]
-
-                fig_donut = go.Figure(data=[go.Pie(
-                    labels=labels,
-                    values=anomaly_counts.values,
-                    hole=0.55,
-                    marker=dict(colors=colors, line=dict(color="#0f172a", width=2)),
-                    textfont=dict(color="#e2e8f0", size=13),
-                    hoverinfo="label+percent+value",
-                )])
-                fig_donut.update_layout(
-                    **PLOTLY_LAYOUT,
-                    title="📊 Data Distribution",
-                    height=320,
-                    showlegend=True,
-                    legend=dict(font=dict(color="#94a3b8")),
+        with row1_col1:
+            if sst_col:
+                fig_sst = px.line(
+                    timeseries_df,
+                    x=date_col,
+                    y=sst_col,
+                    title="Sea Surface Temperature",
+                    markers=True,
                 )
-                st.plotly_chart(fig_donut, use_container_width=True)
-    except Exception:
-        st.error("Analytics data unavailable")
+                fig_sst.update_layout(template="plotly_dark", height=380)
+                st.plotly_chart(fig_sst, use_container_width=True)
+            else:
+                st.info("SST field not available.")
 
-# ═══════════════════════════════════════════════════════════════
-# TAB 4 — Anomalies
-# ═══════════════════════════════════════════════════════════════
+        with row1_col2:
+            if ph_col:
+                fig_ph = px.line(
+                    timeseries_df,
+                    x=date_col,
+                    y=ph_col,
+                    title="pH Trend",
+                    markers=True,
+                )
+                fig_ph.update_layout(template="plotly_dark", height=380)
+                st.plotly_chart(fig_ph, use_container_width=True)
+            else:
+                st.info("pH field not available.")
+
+        with row2_col1:
+            if health_col:
+                fig_health = px.line(
+                    timeseries_df,
+                    x=date_col,
+                    y=health_col,
+                    title="Health Score Trend",
+                    markers=True,
+                )
+                fig_health.update_layout(template="plotly_dark", height=380)
+                st.plotly_chart(fig_health, use_container_width=True)
+            else:
+                st.info("Health score field not available.")
+
+        with row2_col2:
+            if anomaly_col:
+                anomaly_series = bool_series(timeseries_df, anomaly_col)
+                counts_df = pd.DataFrame(
+                    {
+                        "Status": ["Normal", "Anomaly"],
+                        "Count": [
+                            int((~anomaly_series).sum()),
+                            int(anomaly_series.sum()),
+                        ],
+                    }
+                )
+                fig_an = px.pie(
+                    counts_df,
+                    values="Count",
+                    names="Status",
+                    title="Normal vs Anomaly Distribution",
+                )
+                fig_an.update_layout(template="plotly_dark", height=380)
+                st.plotly_chart(fig_an, use_container_width=True)
+            else:
+                st.info("Anomaly field not available.")
+
+
+# ----------------------------
+# TAB 3: PREDICTIONS
+# ----------------------------
+with tabs[2]:
+    st.subheader("Forecasts and Predictions")
+
+    has_prediction = any([forecast_ph_col, forecast_sst_col])
+
+    if not timeseries_df.empty and date_col and has_prediction:
+        pred_col1, pred_col2 = st.columns(2)
+
+        with pred_col1:
+            if forecast_ph_col and ph_col:
+                fig_pred_ph = go.Figure()
+                fig_pred_ph.add_trace(
+                    go.Scatter(
+                        x=timeseries_df[date_col],
+                        y=timeseries_df[ph_col],
+                        mode="lines+markers",
+                        name="Actual pH",
+                    )
+                )
+                fig_pred_ph.add_trace(
+                    go.Scatter(
+                        x=timeseries_df[date_col],
+                        y=timeseries_df[forecast_ph_col],
+                        mode="lines+markers",
+                        name="Forecast pH",
+                        line=dict(dash="dash"),
+                    )
+                )
+                fig_pred_ph.update_layout(
+                    template="plotly_dark",
+                    title="Actual vs Forecast pH",
+                    height=400,
+                )
+                st.plotly_chart(fig_pred_ph, use_container_width=True)
+            elif forecast_ph_col:
+                fig_only_pred_ph = px.line(
+                    timeseries_df,
+                    x=date_col,
+                    y=forecast_ph_col,
+                    title="Forecast pH",
+                    markers=True,
+                )
+                fig_only_pred_ph.update_layout(template="plotly_dark", height=400)
+                st.plotly_chart(fig_only_pred_ph, use_container_width=True)
+            else:
+                st.info("pH forecast not available.")
+
+        with pred_col2:
+            if forecast_sst_col and sst_col:
+                fig_pred_sst = go.Figure()
+                fig_pred_sst.add_trace(
+                    go.Scatter(
+                        x=timeseries_df[date_col],
+                        y=timeseries_df[sst_col],
+                        mode="lines+markers",
+                        name="Actual SST",
+                    )
+                )
+                fig_pred_sst.add_trace(
+                    go.Scatter(
+                        x=timeseries_df[date_col],
+                        y=timeseries_df[forecast_sst_col],
+                        mode="lines+markers",
+                        name="Forecast SST",
+                        line=dict(dash="dash"),
+                    )
+                )
+                fig_pred_sst.update_layout(
+                    template="plotly_dark",
+                    title="Actual vs Forecast SST",
+                    height=400,
+                )
+                st.plotly_chart(fig_pred_sst, use_container_width=True)
+            elif forecast_sst_col:
+                fig_only_pred_sst = px.line(
+                    timeseries_df,
+                    x=date_col,
+                    y=forecast_sst_col,
+                    title="Forecast SST",
+                    markers=True,
+                )
+                fig_only_pred_sst.update_layout(template="plotly_dark", height=400)
+                st.plotly_chart(fig_only_pred_sst, use_container_width=True)
+            else:
+                st.info("SST forecast not available.")
+    else:
+        st.info(
+            "Prediction fields are not currently available from the API response. "
+            "If backend starts returning fields like forecast_ph or forecast_sst, they will automatically appear here."
+        )
+
+    if isinstance(latest_resp, dict):
+        st.markdown("### Latest Prediction Summary")
+        c1, c2 = st.columns(2)
+        with c1:
+            latest_forecast_ph = latest_resp.get("forecast_ph", latest_resp.get("predicted_ph"))
+            st.metric("Latest Forecast pH", safe_metric_value(latest_forecast_ph, 2))
+        with c2:
+            latest_forecast_sst = latest_resp.get("forecast_sst", latest_resp.get("predicted_sst"))
+            st.metric("Latest Forecast SST", safe_metric_value(latest_forecast_sst, 2))
+
+
+# ----------------------------
+# TAB 4: ANOMALIES
+# ----------------------------
 with tabs[3]:
-    try:
-        anomalies = requests.get(f"{API_URL}/data/anomalies", timeout=10).json()
+    st.subheader("Detected Anomalies")
 
-        if isinstance(anomalies, list) and anomalies:
-            # Summary card
-            st.markdown(f"""
-            <div class="anomaly-summary">
-                <div class="anomaly-count">{len(anomalies)}</div>
-                <div>
-                    <div style="color:#e2e8f0; font-weight:600; font-size:1rem;">Anomalies Detected</div>
-                    <div class="anomaly-label">Showing the 50 most recent events flagged by the Isolation Forest model</div>
-                </div>
-            </div>
-            """, unsafe_allow_html=True)
+    if anomalies_df.empty:
+        st.success("No anomalies returned by the live API.")
+    else:
+        if anomaly_col and anomaly_col in anomalies_df.columns:
+            anomalies_only = anomalies_df[bool_series(anomalies_df, anomaly_col)]
+            if anomalies_only.empty:
+                anomalies_only = anomalies_df
+        else:
+            anomalies_only = anomalies_df
 
-            df_anomalies = pd.DataFrame(anomalies)
+        st.warning(f"{len(anomalies_only)} anomaly records found.")
+        st.dataframe(anomalies_only, use_container_width=True)
 
-            # Rename columns for display
-            display_cols = {
-                "date": "Date",
-                "site_name": "Site",
-                "region": "Region",
-                "sst": "SST (°C)",
-                "dhw": "DHW",
-                "ph": "pH",
-                "health_score": "Health %",
-            }
-            df_display = df_anomalies[[c for c in display_cols if c in df_anomalies.columns]].rename(columns=display_cols)
+        if date_col and health_col and date_col in anomalies_only.columns and health_col in anomalies_only.columns:
+            fig_anomaly_timeline = px.scatter(
+                anomalies_only,
+                x=date_col,
+                y=health_col,
+                title="Anomaly Timeline by Health Score",
+                color=health_col,
+                hover_data=anomalies_only.columns,
+            )
+            fig_anomaly_timeline.update_layout(template="plotly_dark", height=420)
+            st.plotly_chart(fig_anomaly_timeline, use_container_width=True)
 
-            st.dataframe(
-                df_display,
-                use_container_width=True,
-                height=400,
+
+# ----------------------------
+# TAB 5: MAP VIEW
+# ----------------------------
+with tabs[4]:
+    st.subheader("Spatial View")
+
+    if timeseries_df.empty:
+        st.info("No live spatial data available.")
+    elif not lat_col or not lon_col:
+        st.info("Latitude/Longitude fields are not available in the API response.")
+    else:
+        map_df = timeseries_df.copy()
+
+        if health_col and health_col in map_df.columns:
+            st.map(map_df[[lat_col, lon_col]].rename(columns={lat_col: "lat", lon_col: "lon"}))
+            fig_map = px.scatter_mapbox(
+                map_df,
+                lat=lat_col,
+                lon=lon_col,
+                color=health_col,
+                size=health_col,
+                hover_data=map_df.columns,
+                zoom=3,
+                height=500,
+                title="Coral Reef Health Spatial Distribution",
             )
         else:
-            st.success("🎉 No anomalies detected — reef conditions are healthy!")
-    except Exception:
-        st.error("Unable to fetch anomalies")
+            st.map(map_df[[lat_col, lon_col]].rename(columns={lat_col: "lat", lon_col: "lon"}))
+            fig_map = px.scatter_mapbox(
+                map_df,
+                lat=lat_col,
+                lon=lon_col,
+                hover_data=map_df.columns,
+                zoom=3,
+                height=500,
+                title="Live Observation Locations",
+            )
 
-# ──────────────────────────────────────────────────────────────
-# Footer
-# ──────────────────────────────────────────────────────────────
-st.markdown(f"""
-<div class="dashboard-footer">
-    🌊 <b>Coral Reef Health Monitor</b> v1.0.0 &nbsp;·&nbsp;
-    NOAA CRW &nbsp;·&nbsp; Allen Coral Atlas &nbsp;·&nbsp; GOA-ON &nbsp;·&nbsp;
-    LSTM + Isolation Forest &nbsp;·&nbsp;
-    {datetime.now().strftime("%B %d, %Y %H:%M")}
-</div>
-""", unsafe_allow_html=True)
+        fig_map.update_layout(mapbox_style="open-street-map", template="plotly_dark")
+        st.plotly_chart(fig_map, use_container_width=True)
+
+
+# ----------------------------
+# TAB 6: RAW DATA
+# ----------------------------
+with tabs[5]:
+    st.subheader("Live API Responses")
+
+    exp1, exp2, exp3, exp4, exp5 = st.expanders = (
+        st.expander("Health Response"),
+        st.expander("Stats Response"),
+        st.expander("Latest Response"),
+        st.expander("Timeseries Response"),
+        st.expander("Anomalies Response"),
+    )
+
+    with exp1:
+        st.json(health_resp if health_resp is not None else {})
+
+    with exp2:
+        st.json(stats_resp if stats_resp is not None else {})
+
+    with exp3:
+        st.json(latest_resp if latest_resp is not None else {})
+
+    with exp4:
+        st.dataframe(timeseries_df, use_container_width=True)
+
+    with exp5:
+        st.dataframe(anomalies_df, use_container_width=True)
+
+
+st.divider()
+st.caption("Real-time Coral Reef Health Monitoring | Live API + Forecasting + Anomaly Detection")
