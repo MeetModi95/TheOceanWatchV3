@@ -1,25 +1,19 @@
-requests
-pandas
-numpy
-scikit-learn
-psycopg2-binary
-sqlalchemy
-xarray
-netCDF4
-tensorflow
-keras
+# Web & API Frameworks
 fastapi
 uvicorn
-apscheduler
-python-dotenv
-# streamlit  # installed separately to avoid interactive onboarding during pip install
-pydeck
+streamlit
+streamlit-autorefresh
+
+# Data & Data Science
+pandas
+numpy
 plotly
+scikit-learn
 
-# Extras for local/demo runs
-geopandas
-shapely
-pyproj
-python-dateutil
-openpyxl
+# Database & ORM
+sqlalchemy
+psycopg2-binary
 
+# Utility
+requests
+python-dotenv
