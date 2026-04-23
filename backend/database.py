@@ -1,22 +1,10 @@
 from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker, declarative_base
+from sqlalchemy.orm import sessionmaker
+import os
+from dotenv import load_dotenv
 
-DATABASE_URL = "sqlite:///./ocean.db"
+load_dotenv()
 
-<<<<<<< Updated upstream
-engine = create_engine(
-    DATABASE_URL,
-    connect_args={"check_same_thread": False}
-)
-
-SessionLocal = sessionmaker(
-    autocommit=False,
-    autoflush=False,
-    bind=engine
-)
-
-Base = declarative_base()
-=======
 DATABASE_URL = os.getenv(
     "DATABASE_URL",
     "postgresql+psycopg2://ocean_user:ocean_secure_password@localhost:5433/ocean_db"
@@ -55,20 +43,18 @@ def _init_engine():
         engine = create_engine(SQLITE_URL, echo=False, future=True,
                                connect_args={"check_same_thread": False})
         SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
->>>>>>> Stashed changes
 
 def init_db():
-    from backend.models import OceanMetrics
+    """Create database tables."""
+    _init_engine()
+    from backend.models import Base
     Base.metadata.create_all(bind=engine)
 
 def get_db():
-<<<<<<< Updated upstream
-=======
     """FastAPI DB dependency."""
     _init_engine()
     if SessionLocal is None:
         raise RuntimeError("Database session factory is not initialized.")
->>>>>>> Stashed changes
     db = SessionLocal()
     try:
         yield db

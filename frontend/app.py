@@ -1,10 +1,6 @@
 import streamlit as st
-<<<<<<< Updated upstream
-=======
 import pandas as pd
->>>>>>> Stashed changes
 import requests
-
 import plotly.express as px
 import plotly.graph_objects as go
 from typing import Any, Dict, List, Optional
@@ -19,12 +15,6 @@ API_URL = "http://localhost:8000"
 REQUEST_TIMEOUT = 10
 
 
-<<<<<<< Updated upstream
-IS_DARK = st.session_state.theme 
-
-
-"dark"
-=======
 # ----------------------------
 # API HELPERS
 # ----------------------------
@@ -33,7 +23,6 @@ def api_get(endpoint: str, params: Optional[Dict[str, Any]] = None) -> Any:
     response = requests.get(url, params=params, timeout=REQUEST_TIMEOUT)
     response.raise_for_status()
     return response.json()
->>>>>>> Stashed changes
 
 
 def safe_api_get(endpoint: str, params: Optional[Dict[str, Any]] = None) -> Any:
